@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>PDF High-Res Render</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <style>
+    body { margin: 0; background: white; }
+    canvas { display: block; margin: 0 auto; }
+  </style>
+</head>
+<body>
+  <canvas id="pdf-canvas"></canvas>
+  <script>
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+    async function renderPDF() {
+      const pdf = await pdfjsLib.getDocument('/embassy-2d-lines.pdf').promise;
+      const page = await pdf.getPage(1);
+
+      // Render at 4x scale for high resolution
+      const scale = 4;
+      const viewport = page.getViewport({ scale });
+
+      const canvas = document.getElementById('pdf-canvas');
+      canvas.width = viewport.width;
+      canvas.height = viewport.height;
+
+      const ctx = canvas.getContext('2d');
+      await page.render({ canvasContext: ctx, viewport }).promise;
+
+      document.title = 'PDF Rendered - ' + canvas.width + 'x' + canvas.height;
+    }
+
+    renderPDF().catch(err => {
+      document.body.textContent = 'Error: ' + err.message;
+    });
+  </script>
+</body>
+</html>

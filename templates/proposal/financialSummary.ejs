@@ -1,0 +1,169 @@
+<%
+  function fmt(n) {
+    if (n == null) return '--';
+    return parseFloat(n).toLocaleString('en-US');
+  }
+  function currency(n) {
+    if (n == null) return '--';
+    return '$' + parseFloat(n).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+  }
+
+  var totalCost = data.totalCost || 750000;
+  var itcRate = data.itcRate || 30;
+  var itcAmount = data.itcAmount || Math.round(totalCost * itcRate / 100);
+  var netCost = data.netCost || (totalCost - itcAmount);
+  var paybackYears = data.paybackYears || 7.2;
+  var npv25 = data.npv25 || 485000;
+  var irr = data.irr || 18.5;
+  var lcoe = data.lcoe || 0.062;
+  var totalSavings25 = data.totalSavings25 || 1850000;
+  var annualSavingsY1 = data.annualSavingsY1 || 68000;
+
+  // Cost breakdown
+  var equipmentCost = data.equipmentCost || Math.round(totalCost * 0.55);
+  var laborCost = data.laborCost || Math.round(totalCost * 0.25);
+  var softCost = data.softCost || (totalCost - equipmentCost - laborCost);
+  var equipPct = Math.round(equipmentCost / totalCost * 100);
+  var laborPct = Math.round(laborCost / totalCost * 100);
+  var softPct = 100 - equipPct - laborPct;
+%>
+
+<div class="section">
+  <h2>Financial Analysis</h2>
+
+  <!-- Key Financial Metrics -->
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="metric-label">Total System Cost</div>
+      <div class="metric-value"><%= currency(totalCost) %></div>
+      <div class="metric-unit"><%= data.costPerWatt ? '$' + data.costPerWatt + '/W' : '$' + (totalCost / ((parseFloat(data.systemSize) || 300) * 1000)).toFixed(2) + '/W' %></div>
+    </div>
+    <div class="metric-card accent">
+      <div class="metric-label">Federal ITC (<%= itcRate %>%)</div>
+      <div class="metric-value">-<%= currency(itcAmount) %></div>
+      <div class="metric-unit">Tax Credit</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Net Cost After Incentives</div>
+      <div class="metric-value"><%= currency(netCost) %></div>
+      <div class="metric-unit">Out of Pocket</div>
+    </div>
+    <div class="metric-card accent">
+      <div class="metric-label">Simple Payback</div>
+      <div class="metric-value"><%= paybackYears %></div>
+      <div class="metric-unit">Years</div>
+    </div>
+  </div>
+
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="metric-label">25-Year NPV</div>
+      <div class="metric-value"><%= currency(npv25) %></div>
+      <div class="metric-unit">Net Present Value</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">IRR</div>
+      <div class="metric-value"><%= irr %>%</div>
+      <div class="metric-unit">Internal Rate of Return</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">LCOE</div>
+      <div class="metric-value">$<%= typeof lcoe === 'number' ? lcoe.toFixed(3) : lcoe %></div>
+      <div class="metric-unit">per kWh</div>
+    </div>
+    <div class="metric-card accent">
+      <div class="metric-label">25-Year Total Savings</div>
+      <div class="metric-value"><%= currency(totalSavings25) %></div>
+      <div class="metric-unit">Lifetime Value</div>
+    </div>
+  </div>
+
+  <!-- Cost Breakdown -->
+  <h3>Cost Breakdown</h3>
+  <div class="stacked-bar-container no-break">
+    <div class="stacked-bar">
+      <div class="stacked-segment" style="width: <%= equipPct %>%; background: #1a365d;"><%= equipPct %>%</div>
+      <div class="stacked-segment" style="width: <%= laborPct %>%; background: #f6ad55;"><%= laborPct %>%</div>
+      <div class="stacked-segment" style="width: <%= softPct %>%; background: #718096;"><%= softPct %>%</div>
+    </div>
+    <div class="stacked-legend">
+      <div><span class="legend-dot" style="background: #1a365d;"></span> Equipment: <%= currency(equipmentCost) %></div>
+      <div><span class="legend-dot" style="background: #f6ad55;"></span> Labor: <%= currency(laborCost) %></div>
+      <div><span class="legend-dot" style="background: #718096;"></span> Soft Costs: <%= currency(softCost) %></div>
+    </div>
+  </div>
+
+  <!-- Savings & Assumptions -->
+  <h3 class="mt-4">Year 1 Savings &amp; Revenue</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Category</th>
+        <th class="text-right">Annual Amount</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="info-label">Utility Bill Savings</td>
+        <td class="text-right"><%= currency(data.utilitySavingsY1 || annualSavingsY1) %></td>
+        <td>Based on <%= data.electricityRate || '$0.14' %>/kWh</td>
+      </tr>
+      <% if (data.srecRevenueY1) { %>
+      <tr>
+        <td class="info-label">DC SREC Revenue</td>
+        <td class="text-right"><%= currency(data.srecRevenueY1) %></td>
+        <td>Based on <%= data.srecPrice || '$400' %>/SREC</td>
+      </tr>
+      <% } %>
+      <% if (data.demandChargeSavings) { %>
+      <tr>
+        <td class="info-label">Demand Charge Savings</td>
+        <td class="text-right"><%= currency(data.demandChargeSavings) %></td>
+        <td>Estimated peak reduction</td>
+      </tr>
+      <% } %>
+      <tr>
+        <td class="info-label">O&amp;M Costs</td>
+        <td class="text-right">-<%= currency(data.omCostY1 || Math.round((parseFloat(data.systemSize) || 300) * 15)) %></td>
+        <td><%= data.omPerKw || '$15' %>/kW/year</td>
+      </tr>
+      <tr class="totals-row">
+        <td><strong>Net Year 1 Savings</strong></td>
+        <td class="text-right"><strong><%= currency(data.netSavingsY1 || annualSavingsY1) %></strong></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Rate Assumptions -->
+  <h3>Rate &amp; Escalation Assumptions</h3>
+  <div style="background: #f7fafc; border-radius: 4px; padding: 12px 16px; font-size: 10pt;">
+    <div class="info-row">
+      <span class="info-label">Current Electricity Rate</span>
+      <span class="info-value"><%= data.electricityRate || '$0.14' %>/kWh</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">Utility Escalation Rate</span>
+      <span class="info-value"><%= data.utilityEscalation || '2.5' %>% per year</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">Discount Rate (for NPV)</span>
+      <span class="info-value"><%= data.discountRate || '5.0' %>%</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">Analysis Period</span>
+      <span class="info-value"><%= data.analysisPeriod || '25' %> years</span>
+    </div>
+    <% if (data.srecPrice) { %>
+    <div class="info-row">
+      <span class="info-label">DC SREC Price</span>
+      <span class="info-value"><%= data.srecPrice %>/SREC</span>
+    </div>
+    <% } %>
+    <div class="info-row" style="border-bottom: none;">
+      <span class="info-label">Panel Degradation</span>
+      <span class="info-value"><%= data.degradationRate || '0.5' %>% per year</span>
+    </div>
+  </div>
+</div>

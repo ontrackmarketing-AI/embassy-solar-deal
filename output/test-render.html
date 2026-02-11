@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solar Energy Proposal - UAE Embassy</title>
+  <style>
+    /* ── Reset & Base ────────────────────────────────────── */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    @page {
+      size: Letter;
+      margin: 0.6in 0.75in 0.8in 0.75in;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11pt;
+      line-height: 1.5;
+      color: #2d3748;
+      background: #ffffff;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* ── Typography ──────────────────────────────────────── */
+    h1 {
+      font-size: 26pt;
+      font-weight: 700;
+      color: #1a365d;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 18pt;
+      font-weight: 700;
+      color: #1a365d;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 3px solid #f6ad55;
+    }
+
+    h3 {
+      font-size: 13pt;
+      font-weight: 600;
+      color: #1a365d;
+      margin-bottom: 10px;
+    }
+
+    p {
+      margin-bottom: 8px;
+    }
+
+    /* ── Page Breaks ─────────────────────────────────────── */
+    .page-break {
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .no-break {
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    /* ── Tables ───────────────────────────────────────────── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 16px;
+      font-size: 10pt;
+    }
+
+    th {
+      background-color: #1a365d;
+      color: #ffffff;
+      font-weight: 600;
+      text-align: left;
+      padding: 8px 10px;
+    }
+
+    td {
+      padding: 7px 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f7fafc;
+    }
+
+    tr.highlight {
+      background-color: #c6f6d5 !important;
+      font-weight: 600;
+    }
+
+    tr.totals-row {
+      background-color: #1a365d !important;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    /* ── Metric Cards ────────────────────────────────────── */
+    .metrics-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .metric-card {
+      flex: 1 1 calc(25% - 12px);
+      min-width: 150px;
+      background: linear-gradient(135deg, #1a365d 0%, #2a4a7f 100%);
+      color: #ffffff;
+      border-radius: 6px;
+      padding: 14px 16px;
+      text-align: center;
+    }
+
+    .metric-card.accent {
+      background: linear-gradient(135deg, #f6ad55 0%, #ed8936 100%);
+      color: #1a365d;
+    }
+
+    .metric-label {
+      font-size: 8.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      opacity: 0.9;
+      margin-bottom: 4px;
+    }
+
+    .metric-value {
+      font-size: 16pt;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .metric-unit {
+      font-size: 9pt;
+      opacity: 0.8;
+    }
+
+    /* ── Bar Chart (HTML/CSS) ────────────────────────────── */
+    .bar-chart {
+      margin: 16px 0;
+    }
+
+    .bar-row {
+      display: flex;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .bar-label {
+      width: 55px;
+      font-size: 9pt;
+      font-weight: 600;
+      color: #4a5568;
+      text-align: right;
+      padding-right: 10px;
+      flex-shrink: 0;
+    }
+
+    .bar-track {
+      flex: 1;
+      height: 22px;
+      background: #edf2f7;
+      border-radius: 3px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #f6ad55 0%, #ed8936 100%);
+      border-radius: 3px;
+      transition: width 0.3s;
+      min-width: 2px;
+    }
+
+    .bar-value {
+      width: 70px;
+      font-size: 9pt;
+      color: #4a5568;
+      text-align: right;
+      padding-left: 8px;
+      flex-shrink: 0;
+    }
+
+    /* ── Stacked Bar ─────────────────────────────────────── */
+    .stacked-bar-container {
+      margin: 12px 0 8px 0;
+    }
+
+    .stacked-bar {
+      display: flex;
+      height: 32px;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .stacked-segment {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8.5pt;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .stacked-legend {
+      display: flex;
+      gap: 16px;
+      margin-top: 8px;
+      font-size: 9pt;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    /* ── Utility ──────────────────────────────────────────── */
+    .section {
+      margin-bottom: 24px;
+    }
+
+    .text-muted {
+      color: #718096;
+      font-size: 9pt;
+    }
+
+    .text-small {
+      font-size: 9pt;
+    }
+
+    .text-right {
+      text-align: right;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    .mt-4 { margin-top: 16px; }
+    .mb-4 { margin-bottom: 16px; }
+    .mb-2 { margin-bottom: 8px; }
+
+    .footnote {
+      font-size: 8.5pt;
+      color: #718096;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 10px;
+      margin-top: 16px;
+    }
+
+    .signature-line {
+      border-top: 1px solid #2d3748;
+      width: 260px;
+      margin-top: 40px;
+      padding-top: 6px;
+      font-size: 10pt;
+      color: #4a5568;
+    }
+
+    .two-col {
+      display: flex;
+      gap: 40px;
+    }
+
+    .two-col > div {
+      flex: 1;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px solid #edf2f7;
+    }
+
+    .info-label {
+      font-weight: 600;
+      color: #4a5568;
+    }
+
+    .info-value {
+      text-align: right;
+      color: #2d3748;
+    }
+
+    /* ── Disclaimer Styles ───────────────────────────────── */
+    .disclaimer-text {
+      font-size: 9pt;
+      color: #718096;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .disclaimer-heading {
+      font-size: 10pt;
+      font-weight: 600;
+      color: #4a5568;
+      margin-bottom: 4px;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  [object Promise]
+
+  <div class="page-break"></div>
+  [object Promise]
+
+  <div class="page-break"></div>
+  [object Promise]
+
+  <div class="page-break"></div>
+  [object Promise]
+
+  <div class="page-break"></div>
+  [object Promise]
+
+  <div class="page-break"></div>
+  [object Promise]
+
+  <div class="page-break"></div>
+  [object Promise]
+
+</body>
+</html>

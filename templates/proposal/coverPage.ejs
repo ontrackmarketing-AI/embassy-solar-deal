@@ -1,0 +1,183 @@
+<div style="
+  position: relative;
+  width: 100%;
+  min-height: 9in;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+">
+  <!-- Background gradient -->
+  <div style="
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(160deg, #1a365d 0%, #2a4a7f 40%, #1a365d 100%);
+    z-index: 0;
+  "></div>
+
+  <!-- Geometric accent: top bar -->
+  <div style="
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, #f6ad55 0%, #ed8936 50%, #f6ad55 100%);
+    z-index: 1;
+  "></div>
+
+  <!-- Geometric accent: diagonal stripe -->
+  <div style="
+    position: absolute;
+    top: -60px;
+    right: -40px;
+    width: 280px;
+    height: 280px;
+    background: rgba(246, 173, 85, 0.08);
+    transform: rotate(45deg);
+    z-index: 1;
+  "></div>
+
+  <!-- Geometric accent: bottom-left circle -->
+  <div style="
+    position: absolute;
+    bottom: -80px;
+    left: -80px;
+    width: 240px;
+    height: 240px;
+    border: 3px solid rgba(246, 173, 85, 0.12);
+    border-radius: 50%;
+    z-index: 1;
+  "></div>
+
+  <!-- Content -->
+  <div style="position: relative; z-index: 2; text-align: center; padding: 0 40px; width: 100%;">
+
+    <!-- Solar accent icon (CSS sun rays) -->
+    <div style="
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f6ad55, #ed8936);
+      margin: 0 auto 30px auto;
+      box-shadow: 0 0 0 8px rgba(246, 173, 85, 0.15), 0 0 0 16px rgba(246, 173, 85, 0.07);
+    "></div>
+
+    <!-- Title -->
+    <div style="
+      font-size: 14pt;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #f6ad55;
+      margin-bottom: 12px;
+      font-weight: 600;
+    ">Solar Energy</div>
+
+    <div style="
+      font-size: 34pt;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+      line-height: 1.2;
+    ">PROPOSAL</div>
+
+    <!-- Gold divider -->
+    <div style="
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #f6ad55, transparent);
+      margin: 20px auto;
+    "></div>
+
+    <!-- Client name -->
+    <div style="
+      font-size: 20pt;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 6px;
+    "><%= data.clientName || 'Embassy Client' %></div>
+
+    <!-- Address -->
+    <% if (data.address) { %>
+    <div style="
+      font-size: 11pt;
+      color: rgba(255, 255, 255, 0.75);
+      margin-bottom: 4px;
+    "><%= data.address %></div>
+    <% } %>
+    <% if (data.city || data.state || data.zip) { %>
+    <div style="
+      font-size: 11pt;
+      color: rgba(255, 255, 255, 0.75);
+      margin-bottom: 20px;
+    "><%= data.city || 'Washington' %>, <%= data.state || 'DC' %> <%= data.zip || '' %></div>
+    <% } %>
+
+    <!-- System size badge -->
+    <div style="
+      display: inline-block;
+      background: rgba(246, 173, 85, 0.15);
+      border: 1px solid rgba(246, 173, 85, 0.4);
+      border-radius: 6px;
+      padding: 10px 28px;
+      margin: 16px 0;
+    ">
+      <div style="
+        font-size: 16pt;
+        font-weight: 700;
+        color: #f6ad55;
+      "><%= data.systemSize || '300' %> kW</div>
+      <div style="
+        font-size: 9pt;
+        color: rgba(255, 255, 255, 0.7);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      ">Commercial Solar Installation</div>
+    </div>
+
+    <!-- Date -->
+    <div style="
+      font-size: 10pt;
+      color: rgba(255, 255, 255, 0.6);
+      margin-top: 30px;
+    ">Proposal Date: <strong style="color: rgba(255, 255, 255, 0.85);"><%= data.proposalDate || new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) %></strong></div>
+
+    <!-- Prepared by -->
+    <div style="
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    ">
+      <div style="
+        font-size: 8pt;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: rgba(255, 255, 255, 0.4);
+        margin-bottom: 6px;
+      ">Prepared By</div>
+      <div style="
+        font-size: 12pt;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.9);
+      "><%= data.companyName || 'Solar Solutions Provider' %></div>
+      <% if (data.companyPhone || data.companyEmail) { %>
+      <div style="
+        font-size: 9pt;
+        color: rgba(255, 255, 255, 0.5);
+        margin-top: 4px;
+      ">
+        <%= data.companyPhone || '' %><%= data.companyPhone && data.companyEmail ? ' | ' : '' %><%= data.companyEmail || '' %>
+      </div>
+      <% } %>
+    </div>
+
+  </div>
+
+  <!-- Bottom gold bar -->
+  <div style="
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #f6ad55 0%, #ed8936 50%, #f6ad55 100%);
+    z-index: 1;
+  "></div>
+</div>

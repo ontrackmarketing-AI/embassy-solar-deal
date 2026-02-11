@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solar Proposal Generator | Embassy Installations</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Custom Styles -->
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="container">
+      <div class="d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center gap-3">
+          <div class="header-icon">
+            <i class="fas fa-sun"></i>
+          </div>
+          <div>
+            <h1 class="header-title">Solar Proposal Generator</h1>
+            <p class="header-subtitle">Commercial Embassy Installations &mdash; Washington, DC</p>
+          </div>
+        </div>
+        <div class="d-none d-md-flex align-items-center gap-3">
+          <span class="badge bg-light text-dark" id="proposalIdBadge" style="display:none;">
+            <i class="fas fa-file-alt me-1"></i> Proposal <span id="proposalIdDisplay"></span>
+          </span>
+          <button class="btn btn-sm btn-outline-light" id="btnLoadProposal" title="Load existing proposal">
+            <i class="fas fa-folder-open me-1"></i> Load
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Step Indicator -->
+  <div class="step-indicator-wrapper">
+    <div class="container">
+      <div class="step-indicator">
+        <div class="step-item active" data-step="1">
+          <div class="step-circle">1</div>
+          <div class="step-label">Site Assessment</div>
+        </div>
+        <div class="step-line"></div>
+        <div class="step-item" data-step="2">
+          <div class="step-circle">2</div>
+          <div class="step-label">System Design</div>
+        </div>
+        <div class="step-line"></div>
+        <div class="step-item" data-step="3">
+          <div class="step-circle">3</div>
+          <div class="step-label">Production</div>
+        </div>
+        <div class="step-line"></div>
+        <div class="step-item" data-step="4">
+          <div class="step-circle">4</div>
+          <div class="step-label">Financial</div>
+        </div>
+        <div class="step-line"></div>
+        <div class="step-item" data-step="5">
+          <div class="step-circle">5</div>
+          <div class="step-label">Generate</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+
+      <!-- Step 1: Site Assessment -->
+      <section class="wizard-step" id="step1" style="display:block;">
+        <div class="step-header">
+          <h2><i class="fas fa-map-marker-alt me-2"></i>Site Assessment</h2>
+          <p class="text-muted">Enter property details and site characteristics for the solar assessment.</p>
+        </div>
+
+        <form id="siteAssessmentForm" novalidate>
+          <div class="row g-4">
+            <!-- Property Information -->
+            <div class="col-lg-6">
+              <div class="form-card">
+                <h5 class="form-card-title"><i class="fas fa-building me-2"></i>Property Information</h5>
+                <div class="mb-3">
+                  <label for="embassySelect" class="form-label">Embassy / Property</label>
+                  <select class="form-select" id="embassySelect" required>
+                    <option value="">-- Select an Embassy --</option>
+                    <option value="uae">UAE Embassy</option>
+                    <option value="saudi">Saudi Embassy</option>
+                    <option value="custom">Custom Entry</option>
+                  </select>
+                </div>
+                <div class="mb-3">
+                  <label for="propertyName" class="form-label">Property Name</label>
+                  <input type="text" class="form-control" id="propertyName" placeholder="e.g., UAE Embassy" required>
+                </div>
+                <div class="mb-3">
+                  <label for="address" class="form-label">Address</label>
+                  <input type="text" class="form-control" id="address" placeholder="Full street address" required>
+                </div>
+                <div class="row g-3">
+                  <div class="col-6">
+                    <label for="contactName" class="form-label">Contact Name</label>
+                    <input type="text" class="form-control" id="contactName" placeholder="Primary contact">
+                  </div>
+                  <div class="col-6">
+                    <label for="contactEmail" class="form-label">Contact Email</label>
+                    <input type="email" class="form-control" id="contactEmail" placeholder="email@embassy.gov">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Roof Characteristics -->
+            <div class="col-lg-6">
+              <div class="form-card">
+                <h5 class="form-card-title"><i class="fas fa-home me-2"></i>Roof Characteristics</h5>
+                <div class="mb-3">
+                  <label for="roofType" class="form-label">Roof Type</label>
+                  <select class="form-select" id="roofType">
+                    <option value="TPO" selected>TPO (Thermoplastic Polyolefin)</option>
+                    <option value="EPDM">EPDM (Rubber Membrane)</option>
+                    <option value="Built-Up">Built-Up (BUR)</option>
+                    <option value="Metal">Metal (Standing Seam)</option>
+                  </select>
+                </div>
+                <div class="mb-3">
+                  <label for="roofArea" class="form-label">Gross Roof Area (sq ft)</label>
+                  <input type="number" class="form-control" id="roofArea" placeholder="15,000 - 25,000 typical for embassy" min="1000" required>
+                  <div class="form-text">Typical embassy buildings: 15,000-25,000 sq ft</div>
+                </div>
+                <div class="row g-3">
+                  <div class="col-6">
+                    <label for="roofTilt" class="form-label">Roof Tilt (&deg;)</label>
+                    <input type="number" class="form-control" id="roofTilt" value="0" min="0" max="90">
+                    <div class="form-text">0&deg; = flat roof</div>
+                  </div>
+                  <div class="col-6">
+                    <label for="azimuth" class="form-label">Azimuth (&deg;)</label>
+                    <input type="number" class="form-control" id="azimuth" value="180" min="0" max="360">
+                    <div class="form-text">180&deg; = south-facing</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- System Parameters -->
+            <div class="col-12">
+              <div class="form-card">
+                <h5 class="form-card-title"><i class="fas fa-solar-panel me-2"></i>System Parameters</h5>
+                <div class="row g-3 align-items-end">
+                  <div class="col-md-4">
+                    <label for="shadingFactor" class="form-label">
+                      Shading Factor: <span id="shadingValue" class="fw-bold text-primary">5%</span>
+                    </label>
+                    <input type="range" class="form-range" id="shadingFactor" min="0" max="100" value="5">
+                    <div class="d-flex justify-content-between">
+                      <small class="text-muted">No shading</small>
+                      <small class="text-muted">Full shade</small>
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <label for="targetSize" class="form-label">Target System Size (kW DC)</label>
+                    <input type="number" class="form-control" id="targetSize" value="300" min="10" max="2000" required>
+                    <div class="form-text">Recommended: 200-500 kW for embassy</div>
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label">&nbsp;</label>
+                    <button type="submit" class="btn btn-primary btn-lg w-100" id="btnRunAssessment">
+                      <i class="fas fa-search me-2"></i>Run Site Assessment
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- Step 2: System Design -->
+      <section class="wizard-step" id="step2" style="display:none;">
+        <div class="step-header">
+          <h2><i class="fas fa-drafting-compass me-2"></i>System Design</h2>
+          <p class="text-muted">Configure panel and inverter selections for optimal system design.</p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Site Assessment Results -->
+          <div class="col-12">
+            <div class="form-card results-card">
+              <h5 class="form-card-title"><i class="fas fa-clipboard-check me-2"></i>Site Assessment Results</h5>
+              <div class="row g-3" id="siteResults">
+                <div class="col-md-3">
+                  <div class="result-item">
+                    <span class="result-label">Location</span>
+                    <span class="result-value" id="resLocation">--</span>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="result-item">
+                    <span class="result-label">Lat / Lon</span>
+                    <span class="result-value" id="resLatLon">--</span>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="result-item">
+                    <span class="result-label">Avg. Solar Resource</span>
+                    <span class="result-value" id="resSolarResource">--</span>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="result-item">
+                    <span class="result-label">Usable Roof Area</span>
+                    <span class="result-value" id="resUsableArea">--</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel Selection -->
+          <div class="col-lg-6">
+            <div class="form-card">
+              <h5 class="form-card-title"><i class="fas fa-th me-2"></i>Panel Selection</h5>
+              <div class="mb-3">
+                <label for="panelSelect" class="form-label">Solar Panel Model</label>
+                <select class="form-select" id="panelSelect">
+                  <option value="">Loading panels...</option>
+                </select>
+              </div>
+              <div class="row g-3">
+                <div class="col-6">
+                  <div class="result-item">
+                    <span class="result-label">Panels Required</span>
+                    <span class="result-value" id="panelCount">--</span>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="result-item">
+                    <span class="result-label">Arrays Needed</span>
+                    <span class="result-value" id="arrayCount">--</span>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="result-item">
+                    <span class="result-label">Roof Coverage</span>
+                    <span class="result-value" id="roofCoverage">--</span>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="result-item">
+                    <span class="result-label">DC Capacity</span>
+                    <span class="result-value" id="dcCapacity">--</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Inverter Selection -->
+          <div class="col-lg-6">
+            <div class="form-card">
+              <h5 class="form-card-title"><i class="fas fa-bolt me-2"></i>Inverter Selection</h5>
+              <div class="mb-3">
+                <label for="inverterSelect" class="form-label">Inverter Model</label>
+                <select class="form-select" id="inverterSelect">
+                  <option value="">Loading inverters...</option>
+                </select>
+              </div>
+              <div class="row g-3">
+                <div class="col-6">
+                  <div class="result-item">
+                    <span class="result-label">Inverters Required</span>
+                    <span class="result-value" id="inverterCount">--</span>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="result-item">
+                    <span class="result-label">AC Capacity</span>
+                    <span class="result-value" id="acCapacity">--</span>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="result-item">
+                    <span class="result-label">DC/AC Ratio</span>
+                    <span class="result-value" id="dcAcRatio">--</span>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="result-item">
+                    <span class="result-label">String Config</span>
+                    <span class="result-value" id="stringConfig">--</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- System Summary -->
+          <div class="col-12">
+            <div class="form-card summary-card">
+              <h5 class="form-card-title"><i class="fas fa-chart-bar me-2"></i>System Summary</h5>
+              <div class="row g-3">
+                <div class="col-md-2">
+                  <div class="summary-metric">
+                    <div class="summary-metric-value" id="sumPanels">--</div>
+                    <div class="summary-metric-label">Total Panels</div>
+                  </div>
+                </div>
+                <div class="col-md-2">
+                  <div class="summary-metric">
+                    <div class="summary-metric-value" id="sumInverters">--</div>
+                    <div class="summary-metric-label">Inverters</div>
+                  </div>
+                </div>
+                <div class="col-md-2">
+                  <div class="summary-metric">
+                    <div class="summary-metric-value" id="sumDC">--</div>
+                    <div class="summary-metric-label">DC Capacity (kW)</div>
+                  </div>
+                </div>
+                <div class="col-md-2">
+                  <div class="summary-metric">
+                    <div class="summary-metric-value" id="sumAC">--</div>
+                    <div class="summary-metric-label">AC Capacity (kW)</div>
+                  </div>
+                </div>
+                <div class="col-md-2">
+                  <div class="summary-metric">
+                    <div class="summary-metric-value" id="sumRatio">--</div>
+                    <div class="summary-metric-label">DC/AC Ratio</div>
+                  </div>
+                </div>
+                <div class="col-md-2">
+                  <div class="summary-metric">
+                    <div class="summary-metric-value" id="sumCoverage">--</div>
+                    <div class="summary-metric-label">Roof Coverage</div>
+                  </div>
+                </div>
+              </div>
+              <div id="supplementalNotice" class="alert alert-info mt-3" style="display:none;">
+                <i class="fas fa-info-circle me-2"></i>
+                <strong>Supplemental Structure Recommended:</strong>
+                <span id="supplementalText"></span>
+              </div>
+              <div class="mt-3 text-center">
+                <a href="3d-viewer.html" target="_blank" class="btn btn-outline-primary btn-lg">
+                  <i class="fas fa-cube me-2"></i>View 3D Model
+                </a>
+                <p class="text-muted mt-2" style="font-size:0.82rem;">
+                  Opens interactive 3D visualization of the Saudi Embassy with solar panel placement
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Roof Layout Diagram -->
+          <div class="col-12" id="roofLayoutContainer" style="display:none;">
+            <div class="form-card">
+              <h5 class="form-card-title"><i class="fas fa-th-large me-2"></i>Roof Panel Layout</h5>
+              <p class="text-muted mb-3" style="font-size:0.85rem;">
+                Interactive panel placement diagram showing fire code setbacks, access pathways, and individual panel positions.
+                Hover over panels for details. Use layer toggles and zoom controls to explore.
+              </p>
+              <div id="roofLayoutDiagram" class="roof-layout-container"></div>
+            </div>
+          </div>
+
+          <!-- Navigation -->
+          <div class="col-12">
+            <div class="d-flex justify-content-between">
+              <button class="btn btn-outline-secondary btn-lg" id="btnBackToStep1">
+                <i class="fas fa-arrow-left me-2"></i>Back
+              </button>
+              <button class="btn btn-primary btn-lg" id="btnConfirmDesign">
+                Confirm Design<i class="fas fa-arrow-right ms-2"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 3: Production Estimates -->
+      <section class="wizard-step" id="step3" style="display:none;">
+        <div class="step-header">
+          <h2><i class="fas fa-chart-line me-2"></i>Production Estimates</h2>
+          <p class="text-muted">Projected energy production based on system design and local solar resource data.</p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Annual Summary -->
+          <div class="col-12">
+            <div class="form-card results-card">
+              <h5 class="form-card-title"><i class="fas fa-sun me-2"></i>Annual Production Summary</h5>
+              <div class="row g-3">
+                <div class="col-md-3">
+                  <div class="summary-metric">
+                    <div class="summary-metric-value" id="prodTotal">--</div>
+                    <div class="summary-metric-label">Year 1 Production (kWh)</div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="summary-metric">
+                    <div class="summary-metric-value" id="prodSpecificYield">--</div>
+                    <div class="summary-metric-label">Specific Yield (kWh/kWp)</div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="summary-metric">
+                    <div class="summary-metric-value" id="prodPerfRatio">--</div>
+                    <div class="summary-metric-label">Performance Ratio</div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="summary-metric">
+                    <div class="summary-metric-value" id="prodYear25">--</div>
+                    <div class="summary-metric-label">Year 25 Production (kWh)</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Monthly Production Chart -->
+          <div class="col-lg-8">
+            <div class="form-card">
+              <h5 class="form-card-title"><i class="fas fa-chart-bar me-2"></i>Monthly Production</h5>
+              <div class="chart-container">
+                <canvas id="monthlyProductionChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Solar Resource Data -->
+          <div class="col-lg-4">
+            <div class="form-card">
+              <h5 class="form-card-title"><i class="fas fa-radiation me-2"></i>Solar Resource</h5>
+              <div class="resource-item">
+                <span class="resource-label">GHI (Global Horizontal)</span>
+                <span class="resource-value" id="resGHI">--</span>
+              </div>
+              <div class="resource-item">
+                <span class="resource-label">DNI (Direct Normal)</span>
+                <span class="resource-value" id="resDNI">--</span>
+              </div>
+              <div class="resource-item">
+                <span class="resource-label">Tilt Irradiance</span>
+                <span class="resource-value" id="resTilt">--</span>
+              </div>
+              <div class="resource-item">
+                <span class="resource-label">Annual Avg. Temp</span>
+                <span class="resource-value" id="resTemp">--</span>
+              </div>
+              <hr>
+              <div class="resource-item">
+                <span class="resource-label">Year 1 vs Year 25</span>
+                <span class="resource-value" id="resDegradation">--</span>
+              </div>
+              <div class="resource-item">
+                <span class="resource-label">Annual Degradation</span>
+                <span class="resource-value" id="resDegRate">0.5%/yr</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Monthly Breakdown Table -->
+          <div class="col-12">
+            <div class="form-card">
+              <h5 class="form-card-title"><i class="fas fa-table me-2"></i>Monthly Breakdown</h5>
+              <div class="table-responsive">
+                <table class="table table-hover table-striped" id="monthlyTable">
+                  <thead>
+                    <tr>
+                      <th>Month</th>
+                      <th>Solar Radiation (kWh/m&sup2;/day)</th>
+                      <th>AC Energy (kWh)</th>
+                      <th>Capacity Factor (%)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="monthlyTableBody">
+                    <!-- Populated by JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Navigation -->
+          <div class="col-12">
+            <div class="d-flex justify-content-between">
+              <button class="btn btn-outline-secondary btn-lg" id="btnBackToStep2">
+                <i class="fas fa-arrow-left me-2"></i>Back
+              </button>
+              <button class="btn btn-primary btn-lg" id="btnToFinancial">
+                Continue to Financial<i class="fas fa-arrow-right ms-2"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 4: Financial Analysis -->
+      <section class="wizard-step" id="step4" style="display:none;">
+        <div class="step-header">
+          <h2><i class="fas fa-dollar-sign me-2"></i>Financial Analysis</h2>
+          <p class="text-muted">Cost breakdown, incentives, and return on investment projections.</p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Utility Rate -->
+          <div class="col-lg-4">
+            <div class="form-card">
+              <h5 class="form-card-title"><i class="fas fa-plug me-2"></i>Utility Rate</h5>
+              <div class="mb-3">
+                <label for="utilityProvider" class="form-label">Utility Provider</label>
+                <input type="text" class="form-control" id="utilityProvider" value="Pepco" readonly>
+              </div>
+              <div class="mb-3">
+                <label for="utilityRate" class="form-label">Commercial Rate ($/kWh)</label>
+                <input type="number" class="form-control" id="utilityRate" value="0.11" step="0.01" min="0.01">
+                <div class="form-text">Default: Pepco commercial rate for DC</div>
+              </div>
+              <div class="mb-3">
+                <label for="rateEscalation" class="form-label">Annual Rate Escalation (%)</label>
+                <input type="number" class="form-control" id="rateEscalation" value="2.5" step="0.1" min="0" max="10">
+              </div>
+              <button class="btn btn-sm btn-outline-primary w-100" id="btnFetchRates">
+                <i class="fas fa-sync me-1"></i>Fetch Current Rates
+              </button>
+            </div>
+          </div>
+
+          <!-- System Cost Breakdown -->
+          <div class="col-lg-4">
+            <div class="form-card">
+              <h5 class="form-card-title"><i class="fas fa-receipt me-2"></i>System Cost Breakdown</h5>
+              <div class="cost-line">
+                <span>Equipment (Panels + Inverters)</span>
+                <span class="fw-bold" id="costEquipment">--</span>
+              </div>
+              <div class="cost-line">
+                <span>Racking &amp; BOS</span>
+                <span class="fw-bold" id="costRacking">--</span>
+              </div>
+              <div class="cost-line">
+                <span>Labor &amp; Installation</span>
+                <span class="fw-bold" id="costLabor">--</span>
+              </div>
+              <div class="cost-line">
+                <span>Permits &amp; Engineering</span>
+                <span class="fw-bold" id="costPermits">--</span>
+              </div>
+              <div class="cost-line">
+                <span>Interconnection</span>
+                <span class="fw-bold" id="costInterconnection">--</span>
+              </div>
+              <hr>
+              <div class="cost-line total">
+                <span>Total System Cost</span>
+                <span class="fw-bold text-primary" id="costTotal">--</span>
+              </div>
+              <div class="cost-line">
+                <span>Cost per Watt</span>
+                <span class="fw-bold" id="costPerWatt">--</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Incentives -->
+          <div class="col-lg-4">
+            <div class="form-card">
+              <h5 class="form-card-title"><i class="fas fa-hand-holding-usd me-2"></i>Incentives &amp; Tax Benefits</h5>
+              <div class="cost-line">
+                <span>Federal ITC (30%)</span>
+                <span class="fw-bold text-success" id="itcAmount">--</span>
+              </div>
+              <div class="cost-line">
+                <span>MACRS Depreciation (5-yr)</span>
+                <span class="fw-bold text-success" id="macrsValue">--</span>
+              </div>
+              <div class="cost-line">
+                <span>DC SREC Value (est.)</span>
+                <span class="fw-bold text-success" id="srecValue">--</span>
+              </div>
+              <hr>
+              <div class="cost-line total">
+                <span>Net System Cost</span>
+                <span class="fw-bold text-primary" id="netCost">--</span>
+              </div>
+              <div class="mt-3">
+                <h6>MACRS Schedule</h6>
+                <div class="table-responsive">
+                  <table class="table table-sm" id="macrsTable">
+                    <thead><tr><th>Year</th><th>Rate</th><th>Deduction</th></tr></thead>
+                    <tbody id="macrsTableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Key Financial Metrics -->
+          <div class="col-12">
+            <div class="form-card results-card">
+              <h5 class="form-card-title"><i class="fas fa-calculator me-2"></i>Key Financial Metrics</h5>
+              <div class="row g-3">
+                <div class="col-md-2">
+                  <div class="summary-metric highlight">
+                    <div class="summary-metric-value" id="metricPayback">--</div>
+                    <div class="summary-metric-label">Simple Payback (yrs)</div>
+                  </div>
+                </div>
+                <div class="col-md-2">
+                  <div class="summary-metric highlight">
+                    <div class="summary-metric-value" id="metricNPV">--</div>
+                    <div class="summary-metric-label">NPV</div>
+                  </div>
+                </div>
+                <div class="col-md-2">
+                  <div class="summary-metric highlight">
+                    <div class="summary-metric-value" id="metricIRR">--</div>
+                    <div class="summary-metric-label">IRR</div>
+                  </div>
+                </div>
+                <div class="col-md-2">
+                  <div class="summary-metric highlight">
+                    <div class="summary-metric-value" id="metricLCOE">--</div>
+                    <div class="summary-metric-label">LCOE ($/kWh)</div>
+                  </div>
+                </div>
+                <div class="col-md-2">
+                  <div class="summary-metric highlight">
+                    <div class="summary-metric-value" id="metricSavings25">--</div>
+                    <div class="summary-metric-label">25-Year Savings</div>
+                  </div>
+                </div>
+                <div class="col-md-2">
+                  <div class="summary-metric highlight">
+                    <div class="summary-metric-value" id="metricROI">--</div>
+                    <div class="summary-metric-label">25-Year ROI</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Charts -->
+          <div class="col-lg-5">
+            <div class="form-card">
+              <h5 class="form-card-title"><i class="fas fa-chart-pie me-2"></i>Cost Breakdown</h5>
+              <div class="chart-container">
+                <canvas id="costBreakdownChart"></canvas>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <div class="form-card">
+              <h5 class="form-card-title"><i class="fas fa-chart-area me-2"></i>Cumulative Savings vs. Cost</h5>
+              <div class="chart-container">
+                <canvas id="cumulativeSavingsChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Navigation -->
+          <div class="col-12">
+            <div class="d-flex justify-content-between">
+              <button class="btn btn-outline-secondary btn-lg" id="btnBackToStep3">
+                <i class="fas fa-arrow-left me-2"></i>Back
+              </button>
+              <button class="btn btn-primary btn-lg" id="btnToGenerate">
+                Continue to Generate<i class="fas fa-arrow-right ms-2"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 5: Generate Proposal -->
+      <section class="wizard-step" id="step5" style="display:none;">
+        <div class="step-header">
+          <h2><i class="fas fa-file-pdf me-2"></i>Review &amp; Generate Proposal</h2>
+          <p class="text-muted">Review the complete proposal and generate a downloadable PDF.</p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Action Buttons -->
+          <div class="col-12">
+            <div class="d-flex flex-wrap gap-3 justify-content-end">
+              <button class="btn btn-outline-secondary" id="btnPrint">
+                <i class="fas fa-print me-2"></i>Print
+              </button>
+              <button class="btn btn-outline-primary" id="btnSaveProposal">
+                <i class="fas fa-save me-2"></i>Save Proposal
+              </button>
+              <button class="btn btn-primary btn-lg" id="btnDownloadPdf">
+                <i class="fas fa-file-pdf me-2"></i>Download PDF
+              </button>
+            </div>
+          </div>
+
+          <!-- Proposal Preview -->
+          <div class="col-12">
+            <div class="proposal-preview" id="proposalPreview">
+              <!-- Executive Summary -->
+              <div class="proposal-section">
+                <div class="proposal-cover">
+                  <h1>Solar Energy Proposal</h1>
+                  <h3 id="prevPropertyName">--</h3>
+                  <p id="prevAddress">--</p>
+                  <p class="proposal-date" id="prevDate">--</p>
+                </div>
+              </div>
+
+              <div class="proposal-section">
+                <h3 class="proposal-section-title">Executive Summary</h3>
+                <div class="row g-3" id="execSummary">
+                  <div class="col-md-4">
+                    <div class="exec-metric">
+                      <div class="exec-metric-value" id="execSystemSize">--</div>
+                      <div class="exec-metric-label">System Size (kW DC)</div>
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="exec-metric">
+                      <div class="exec-metric-value" id="execProduction">--</div>
+                      <div class="exec-metric-label">Year 1 Production (kWh)</div>
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="exec-metric">
+                      <div class="exec-metric-value" id="execSavings">--</div>
+                      <div class="exec-metric-label">25-Year Net Savings</div>
+                    </div>
+                  </div>
+                  <div class="col-md-3">
+                    <div class="exec-metric">
+                      <div class="exec-metric-value" id="execCost">--</div>
+                      <div class="exec-metric-label">Total System Cost</div>
+                    </div>
+                  </div>
+                  <div class="col-md-3">
+                    <div class="exec-metric">
+                      <div class="exec-metric-value" id="execNetCost">--</div>
+                      <div class="exec-metric-label">Net Cost (after ITC)</div>
+                    </div>
+                  </div>
+                  <div class="col-md-3">
+                    <div class="exec-metric">
+                      <div class="exec-metric-value" id="execPayback">--</div>
+                      <div class="exec-metric-label">Payback Period</div>
+                    </div>
+                  </div>
+                  <div class="col-md-3">
+                    <div class="exec-metric">
+                      <div class="exec-metric-value" id="execIRR">--</div>
+                      <div class="exec-metric-label">IRR</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="proposal-section">
+                <h3 class="proposal-section-title">System Design Details</h3>
+                <div class="row g-3" id="prevDesignDetails">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+
+              <div class="proposal-section">
+                <h3 class="proposal-section-title">Energy Production</h3>
+                <div id="prevProductionDetails">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+
+              <div class="proposal-section">
+                <h3 class="proposal-section-title">Financial Analysis</h3>
+                <div id="prevFinancialDetails">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+
+              <div class="proposal-section">
+                <h3 class="proposal-section-title">Terms &amp; Assumptions</h3>
+                <ul class="proposal-terms">
+                  <li>System life: 25 years with 0.5% annual degradation</li>
+                  <li>Federal Investment Tax Credit (ITC): 30% of system cost</li>
+                  <li>MACRS 5-year accelerated depreciation applied</li>
+                  <li>Utility rate escalation as specified</li>
+                  <li>Production estimates based on NREL PVWatts methodology</li>
+                  <li>All projections are estimates and actual results may vary</li>
+                  <li>Proposal valid for 90 days from date of generation</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Navigation -->
+          <div class="col-12">
+            <div class="d-flex justify-content-between">
+              <button class="btn btn-outline-secondary btn-lg" id="btnBackToStep4">
+                <i class="fas fa-arrow-left me-2"></i>Back to Financial
+              </button>
+              <button class="btn btn-success btn-lg" id="btnFinalDownload">
+                <i class="fas fa-download me-2"></i>Download Final Proposal
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" id="loadingOverlay" style="display:none;">
+    <div class="loading-content">
+      <div class="loading-spinner">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+      </div>
+      <p class="loading-text" id="loadingText">Processing...</p>
+      <div class="progress loading-progress">
+        <div class="progress-bar progress-bar-striped progress-bar-animated" id="loadingProgress" style="width:0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-6">
+          <p class="mb-0 text-muted">
+            <i class="fas fa-sun me-1"></i> Solar Proposal Generator &copy; 2026
+          </p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <p class="mb-0 text-muted small">
+            <i class="fas fa-exclamation-triangle me-1"></i>
+            All projections are estimates based on modeled data. Actual production and savings may vary.
+            Consult with a qualified solar installer for final system design.
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- Application JS (load order matters) -->
+  <script src="js/api.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/siteAssessment.js"></script>
+  <script src="js/roofLayoutDiagram.js"></script>
+  <script src="js/systemDesign.js"></script>
+  <script src="js/productionView.js"></script>
+  <script src="js/financialView.js"></script>
+  <script src="js/proposalPreview.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

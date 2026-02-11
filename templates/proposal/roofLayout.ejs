@@ -1,0 +1,66 @@
+<!-- Roof Panel Layout Diagram -->
+<div class="section">
+  <h2>Roof Panel Layout</h2>
+
+  <% if (data.roofLayoutSvg) { %>
+    <div style="text-align: center; margin: 12px 0;">
+      <%- data.roofLayoutSvg %>
+    </div>
+  <% } else { %>
+    <p class="text-muted">Panel layout diagram not available.</p>
+  <% } %>
+
+  <div class="no-break" style="margin-top: 16px;">
+    <h3>Layout Summary</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Parameter</th>
+          <th>Value</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Roof Dimensions</td>
+          <td><%= data.roofWidth || '--' %> ft x <%= data.roofLength || '--' %> ft</td>
+        </tr>
+        <tr>
+          <td>Gross Roof Area</td>
+          <td><%= Number(data.roofArea || 0).toLocaleString() %> sq ft</td>
+        </tr>
+        <tr>
+          <td>Fire Code Setback</td>
+          <td>6 ft perimeter (IFC compliant)</td>
+        </tr>
+        <tr>
+          <td>Panels on Roof</td>
+          <td><%= data.panelPositionStats ? data.panelPositionStats.totalPlaced : data.panelCount %></td>
+        </tr>
+        <% if (data.panelPositionStats && data.panelPositionStats.supplemental > 0) { %>
+        <tr>
+          <td>Supplemental Structure</td>
+          <td><%= data.panelPositionStats.supplemental %> panels (carport/pergola)</td>
+        </tr>
+        <% } %>
+        <tr>
+          <td>Panel Dimensions</td>
+          <td><%= data.panelPositionStats ? data.panelPositionStats.panelWidthFt : '--' %> ft x <%= data.panelPositionStats ? data.panelPositionStats.panelHeightFt : '--' %> ft (landscape)</td>
+        </tr>
+        <tr>
+          <td>Row Spacing</td>
+          <td><%= data.panelPositionStats ? data.panelPositionStats.rowSpacing : '--' %> ft (1.5x for tilt rack shading)</td>
+        </tr>
+        <tr>
+          <td>Roof Coverage</td>
+          <td><%= data.panelPositionStats ? data.panelPositionStats.roofCoveragePercent : data.roofCoverage %>%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="footnote">
+    Panel layout shows approximate positions based on IFC fire code setback requirements, access pathways,
+    and optimal row spacing for flat-roof tilt rack installations. Actual installation may vary based on
+    site-specific conditions, structural analysis, and installer discretion.
+  </p>
+</div>

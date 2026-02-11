@@ -1,0 +1,143 @@
+<%
+  function currency(n) {
+    if (n == null) return '--';
+    var num = parseFloat(n);
+    var prefix = num < 0 ? '-$' : '$';
+    return prefix + Math.abs(Math.round(num)).toLocaleString('en-US');
+  }
+  function fmt(n) {
+    if (n == null) return '--';
+    return Math.round(parseFloat(n)).toLocaleString('en-US');
+  }
+
+  var cashFlow = data.cashFlow || [];
+  var years = data.analysisPeriod || 25;
+  var paybackYear = data.paybackYear || null;
+
+  // If no cashFlow provided, generate default projection
+  if (cashFlow.length === 0) {
+    var annualProd = data.annualProduction || 427400;
+    var degradation = (data.degradationRate || 0.5) / 100;
+    var rate = parseFloat(String(data.electricityRate || '0.14').replace('$', ''));
+    var escalation = (data.utilityEscalation || 2.5) / 100;
+    var srecBase = data.srecRevenueY1 || 0;
+    var omBase = data.omCostY1 || Math.round((parseFloat(data.systemSize) || 300) * 15);
+    var omEscalation = (data.omEscalation || 2) / 100;
+    var totalCost = data.totalCost || 750000;
+    var itcAmount = data.itcAmount || Math.round(totalCost * (data.itcRate || 30) / 100);
+    var depreciationBenefits = data.depreciationBenefits || [0, 0, 0, 0, 0, 0];
+    // MACRS 5-year default (simplified percentages of depreciable basis)
+    if (depreciationBenefits.length === 0 || depreciationBenefits.every(function(v) { return v === 0; })) {
+      var depBasis = (totalCost - itcAmount * 0.5);
+      var macrs = [0.20, 0.32, 0.192, 0.1152, 0.1152, 0.0576];
+      var taxRate = data.taxRate || 0.21;
+      depreciationBenefits = macrs.map(function(r) { return Math.round(depBasis * r * taxRate); });
+    }
+
+    var cumulative = -totalCost + itcAmount;
+    for (var y = 1; y <= years; y++) {
+      var prod = Math.round(annualProd * Math.pow(1 - degradation, y - 1));
+      var effectiveRate = rate * Math.pow(1 + escalation, y - 1);
+      var savings = Math.round(prod * effectiveRate);
+      var srec = srecBase > 0 ? Math.round(srecBase * Math.pow(1 - degradation, y - 1)) : 0;
+      var om = Math.round(omBase * Math.pow(1 + omEscalation, y - 1));
+      var dep = (y <= depreciationBenefits.length) ? depreciationBenefits[y - 1] : 0;
+      var netCF = savings + srec - om + dep;
+      cumulative += netCF;
+
+      if (!paybackYear && cumulative >= 0) {
+        paybackYear = y;
+      }
+
+      cashFlow.push({
+        year: y,
+        production: prod,
+        utilitySavings: savings,
+        srecRevenue: srec,
+        omCost: om,
+        depreciationBenefit: dep,
+        netCashFlow: netCF,
+        cumulative: cumulative
+      });
+    }
+  }
+
+  // Calculate totals
+  var totals = { production: 0, utilitySavings: 0, srecRevenue: 0, omCost: 0, depreciationBenefit: 0, netCashFlow: 0 };
+  cashFlow.forEach(function(row) {
+    totals.production += row.production || 0;
+    totals.utilitySavings += row.utilitySavings || 0;
+    totals.srecRevenue += row.srecRevenue || 0;
+    totals.omCost += row.omCost || 0;
+    totals.depreciationBenefit += row.depreciationBenefit || 0;
+    totals.netCashFlow += row.netCashFlow || 0;
+  });
+%>
+
+<div class="section">
+  <h2>25-Year Cash Flow Projection</h2>
+
+  <table style="font-size: 8.5pt;">
+    <thead>
+      <tr>
+        <th style="width: 5%;">Year</th>
+        <th class="text-right" style="width: 14%;">Production (kWh)</th>
+        <th class="text-right" style="width: 14%;">Utility Savings</th>
+        <th class="text-right" style="width: 13%;">SREC Revenue</th>
+        <th class="text-right" style="width: 12%;">O&amp;M Cost</th>
+        <th class="text-right" style="width: 14%;">Depreciation Benefit</th>
+        <th class="text-right" style="width: 14%;">Net Cash Flow</th>
+        <th class="text-right" style="width: 14%;">Cumulative</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% cashFlow.forEach(function(row) { %>
+      <tr<%= (paybackYear && row.year === paybackYear) ? ' class="highlight"' : '' %>>
+        <td><%= row.year %></td>
+        <td class="text-right"><%= fmt(row.production) %></td>
+        <td class="text-right"><%= currency(row.utilitySavings) %></td>
+        <td class="text-right"><%= currency(row.srecRevenue) %></td>
+        <td class="text-right">(<%= currency(row.omCost) %>)</td>
+        <td class="text-right"><%= currency(row.depreciationBenefit) %></td>
+        <td class="text-right"><%= currency(row.netCashFlow) %></td>
+        <td class="text-right" style="<%= row.cumulative >= 0 ? 'color: #276749;' : 'color: #c53030;' %>">
+          <%= currency(row.cumulative) %>
+        </td>
+      </tr>
+      <% }); %>
+      <tr class="totals-row">
+        <td><strong>Total</strong></td>
+        <td class="text-right"><strong><%= fmt(totals.production) %></strong></td>
+        <td class="text-right"><strong><%= currency(totals.utilitySavings) %></strong></td>
+        <td class="text-right"><strong><%= currency(totals.srecRevenue) %></strong></td>
+        <td class="text-right"><strong>(<%= currency(totals.omCost) %>)</strong></td>
+        <td class="text-right"><strong><%= currency(totals.depreciationBenefit) %></strong></td>
+        <td class="text-right"><strong><%= currency(totals.netCashFlow) %></strong></td>
+        <td class="text-right"><strong><%= currency(cashFlow.length > 0 ? cashFlow[cashFlow.length - 1].cumulative : 0) %></strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <% if (paybackYear) { %>
+  <p style="margin-top: 8px; font-size: 10pt;">
+    <strong style="color: #276749;">Payback achieved in Year <%= paybackYear %></strong>
+    (highlighted in green above).
+  </p>
+  <% } %>
+
+  <div class="footnote">
+    <strong>Assumptions &amp; Notes:</strong>
+    <ul style="margin: 4px 0 0 18px; line-height: 1.7;">
+      <li>Panel degradation: <%= data.degradationRate || '0.5' %>% per year (linear)</li>
+      <li>Utility rate escalation: <%= data.utilityEscalation || '2.5' %>% per year</li>
+      <li>O&amp;M cost escalation: <%= data.omEscalation || '2.0' %>% per year</li>
+      <li>Federal ITC (<%= data.itcRate || '30' %>%) applied in Year 0 as offset to initial investment</li>
+      <li>MACRS 5-year accelerated depreciation (assumes <%= data.taxRate ? (data.taxRate * 100) : '21' %>% tax rate)</li>
+      <% if (data.srecRevenueY1) { %>
+      <li>SREC revenue assumes DC market rate, declining proportionally with production</li>
+      <% } %>
+      <li>No financing costs included (cash purchase basis). Contact us for financing scenarios.</li>
+      <li>All dollar amounts shown in nominal (not inflation-adjusted) terms</li>
+    </ul>
+  </div>
+</div>

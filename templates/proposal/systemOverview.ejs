@@ -1,0 +1,161 @@
+<div class="section">
+  <h2>System Overview</h2>
+
+  <p style="margin-bottom: 16px;">
+    The following system has been designed specifically for
+    <strong><%= data.clientName || 'the client' %></strong>
+    at <strong><%= data.address || 'the project site' %></strong>,
+    optimized for maximum energy production and return on investment.
+  </p>
+
+  <!-- System Specifications Table -->
+  <h3>System Specifications</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 45%;">Parameter</th>
+        <th style="width: 55%;">Specification</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (data.panelManufacturer || data.panelModel) { %>
+      <tr>
+        <td class="info-label">Solar Panel</td>
+        <td><%= data.panelManufacturer || 'TBD' %> <%= data.panelModel || '' %></td>
+      </tr>
+      <% } %>
+      <tr>
+        <td class="info-label">Panel Wattage</td>
+        <td><%= data.panelWattage || '400' %> W</td>
+      </tr>
+      <tr>
+        <td class="info-label">Number of Panels</td>
+        <td><%= data.panelCount || '750' %></td>
+      </tr>
+      <% if (data.inverterManufacturer || data.inverterModel) { %>
+      <tr>
+        <td class="info-label">Inverter</td>
+        <td><%= data.inverterManufacturer || 'TBD' %> <%= data.inverterModel || '' %></td>
+      </tr>
+      <% } %>
+      <% if (data.inverterRating) { %>
+      <tr>
+        <td class="info-label">Inverter Rating</td>
+        <td><%= data.inverterRating %> kW</td>
+      </tr>
+      <% } %>
+      <% if (data.inverterCount) { %>
+      <tr>
+        <td class="info-label">Number of Inverters</td>
+        <td><%= data.inverterCount %></td>
+      </tr>
+      <% } %>
+      <tr>
+        <td class="info-label">Total DC Capacity</td>
+        <td><strong><%= data.systemSizeDC || data.systemSize || '300' %> kW<sub>DC</sub></strong></td>
+      </tr>
+      <tr>
+        <td class="info-label">Total AC Capacity</td>
+        <td><strong><%= data.systemSizeAC || '250' %> kW<sub>AC</sub></strong></td>
+      </tr>
+      <tr>
+        <td class="info-label">DC / AC Ratio</td>
+        <td><%= data.dcAcRatio || '1.20' %></td>
+      </tr>
+      <% if (data.roofType) { %>
+      <tr>
+        <td class="info-label">Roof Type</td>
+        <td><%= data.roofType %></td>
+      </tr>
+      <% } %>
+      <% if (data.mountingType) { %>
+      <tr>
+        <td class="info-label">Mounting Type</td>
+        <td><%= data.mountingType %></td>
+      </tr>
+      <% } %>
+      <% if (data.roofCoverage) { %>
+      <tr>
+        <td class="info-label">Estimated Roof Coverage</td>
+        <td><%= data.roofCoverage %> sq ft</td>
+      </tr>
+      <% } %>
+      <% if (data.tiltAngle != null) { %>
+      <tr>
+        <td class="info-label">Array Tilt</td>
+        <td><%= data.tiltAngle %>&deg;</td>
+      </tr>
+      <% } %>
+      <% if (data.azimuth != null) { %>
+      <tr>
+        <td class="info-label">Array Azimuth</td>
+        <td><%= data.azimuth %>&deg;</td>
+      </tr>
+      <% } %>
+    </tbody>
+  </table>
+
+  <!-- Equipment Details -->
+  <h3>Equipment &amp; Warranty Information</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Component</th>
+        <th>Warranty</th>
+        <th>Details</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Solar Panels</td>
+        <td><%= data.panelWarranty || '25-year performance, 12-year product' %></td>
+        <td><%= data.panelManufacturer || 'TBD' %> <%= data.panelModel || '' %></td>
+      </tr>
+      <tr>
+        <td>Inverters</td>
+        <td><%= data.inverterWarranty || '10-year standard (extendable to 25)' %></td>
+        <td><%= data.inverterManufacturer || 'TBD' %> <%= data.inverterModel || '' %></td>
+      </tr>
+      <tr>
+        <td>Racking / Mounting</td>
+        <td><%= data.rackingWarranty || '25-year structural' %></td>
+        <td><%= data.rackingDetails || 'Ballasted or attached per engineering' %></td>
+      </tr>
+      <% if (data.monitoringDetails) { %>
+      <tr>
+        <td>Monitoring System</td>
+        <td><%= data.monitoringWarranty || 'Included' %></td>
+        <td><%= data.monitoringDetails %></td>
+      </tr>
+      <% } %>
+    </tbody>
+  </table>
+
+  <!-- Design Notes -->
+  <h3>Design Notes</h3>
+  <div style="background: #f7fafc; border-left: 3px solid #f6ad55; padding: 12px 16px; border-radius: 0 4px 4px 0; margin-bottom: 12px;">
+    <ul style="margin: 0; padding-left: 18px; font-size: 10pt; line-height: 1.7;">
+      <li>System designed in accordance with NEC 2020 and DC fire code setback requirements.</li>
+      <% if (data.fireCodeSetback) { %>
+      <li>Fire code setback: <%= data.fireCodeSetback %></li>
+      <% } else { %>
+      <li>Fire code setbacks: minimum 3-ft perimeter and 4-ft ridge setback per DC regulations.</li>
+      <% } %>
+      <% if (data.stringConfig) { %>
+      <li>String configuration: <%= data.stringConfig %></li>
+      <% } %>
+      <% if (data.supplementalStructure) { %>
+      <li style="color: #c53030; font-weight: 600;">
+        Supplemental structure required: <%= data.supplementalStructure %>
+      </li>
+      <% } %>
+      <% if (data.designNotes && Array.isArray(data.designNotes)) { %>
+        <% data.designNotes.forEach(function(note) { %>
+        <li><%= note %></li>
+        <% }); %>
+      <% } %>
+      <li>All electrical work to include rapid shutdown per NEC 690.12.</li>
+      <li>Structural engineering review and stamped drawings included.</li>
+    </ul>
+  </div>
+</div>

@@ -1,0 +1,120 @@
+<%
+  // Monthly production data - expects data.monthlyProduction as an array of 12 numbers
+  var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var monthsFull = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var monthly = data.monthlyProduction || [24800, 28900, 36200, 40100, 43500, 44200, 45100, 42800, 38600, 33200, 26900, 23100];
+  var maxMonth = Math.max.apply(null, monthly);
+  var totalYear1 = data.annualProduction || monthly.reduce(function(a, b) { return a + b; }, 0);
+
+  // Degradation
+  var degradationRate = data.degradationRate || 0.5;
+  var year25Production = Math.round(totalYear1 * Math.pow(1 - degradationRate / 100, 24));
+
+  // Format numbers with commas
+  function fmt(n) {
+    return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+%>
+
+<div class="section">
+  <h2>Energy Production Estimates</h2>
+
+  <!-- Annual Summary -->
+  <div class="metrics-grid">
+    <div class="metric-card accent">
+      <div class="metric-label">Year 1 Production</div>
+      <div class="metric-value"><%= fmt(totalYear1) %></div>
+      <div class="metric-unit">kWh / year</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Specific Yield</div>
+      <div class="metric-value"><%= data.specificYield || Math.round(totalYear1 / (parseFloat(data.systemSize) || 300)) %></div>
+      <div class="metric-unit">kWh / kWp</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Year 25 Production</div>
+      <div class="metric-value"><%= fmt(year25Production) %></div>
+      <div class="metric-unit">kWh / year</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Performance Ratio</div>
+      <div class="metric-value"><%= data.performanceRatio || '82' %></div>
+      <div class="metric-unit">%</div>
+    </div>
+  </div>
+
+  <!-- Monthly Production Bar Chart (HTML/CSS) -->
+  <h3>Monthly Production Estimate (Year 1)</h3>
+  <div class="bar-chart">
+    <% for (var i = 0; i < 12; i++) { %>
+    <div class="bar-row">
+      <div class="bar-label"><%= months[i] %></div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width: <%= Math.round((monthly[i] / maxMonth) * 100) %>%;"></div>
+      </div>
+      <div class="bar-value"><%= fmt(monthly[i]) %> kWh</div>
+    </div>
+    <% } %>
+  </div>
+
+  <!-- Monthly Production Table -->
+  <h3>Monthly Production Detail</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Month</th>
+        <th class="text-right">Production (kWh)</th>
+        <th class="text-right">Daily Avg (kWh)</th>
+        <th class="text-right">% of Annual</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% var daysInMonth = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]; %>
+      <% for (var i = 0; i < 12; i++) { %>
+      <tr>
+        <td><%= monthsFull[i] %></td>
+        <td class="text-right"><%= fmt(monthly[i]) %></td>
+        <td class="text-right"><%= fmt(Math.round(monthly[i] / daysInMonth[i])) %></td>
+        <td class="text-right"><%= (monthly[i] / totalYear1 * 100).toFixed(1) %>%</td>
+      </tr>
+      <% } %>
+      <tr class="totals-row">
+        <td><strong>Total</strong></td>
+        <td class="text-right"><strong><%= fmt(totalYear1) %></strong></td>
+        <td class="text-right"><strong><%= fmt(Math.round(totalYear1 / 365)) %></strong></td>
+        <td class="text-right"><strong>100.0%</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Solar Resource Data -->
+  <h3>Solar Resource Data</h3>
+  <div style="display: flex; gap: 16px; margin-bottom: 12px;">
+    <div style="flex: 1; background: #f7fafc; border-radius: 4px; padding: 10px 14px;">
+      <div style="font-size: 8.5pt; color: #718096; text-transform: uppercase;">GHI</div>
+      <div style="font-size: 14pt; font-weight: 700; color: #1a365d;"><%= data.ghi || '4.52' %></div>
+      <div style="font-size: 8pt; color: #a0aec0;">kWh/m&sup2;/day</div>
+    </div>
+    <div style="flex: 1; background: #f7fafc; border-radius: 4px; padding: 10px 14px;">
+      <div style="font-size: 8.5pt; color: #718096; text-transform: uppercase;">DNI</div>
+      <div style="font-size: 14pt; font-weight: 700; color: #1a365d;"><%= data.dni || '4.89' %></div>
+      <div style="font-size: 8pt; color: #a0aec0;">kWh/m&sup2;/day</div>
+    </div>
+    <div style="flex: 1; background: #f7fafc; border-radius: 4px; padding: 10px 14px;">
+      <div style="font-size: 8.5pt; color: #718096; text-transform: uppercase;">Tilt Irradiance</div>
+      <div style="font-size: 14pt; font-weight: 700; color: #1a365d;"><%= data.tiltIrradiance || '4.97' %></div>
+      <div style="font-size: 8pt; color: #a0aec0;">kWh/m&sup2;/day</div>
+    </div>
+    <div style="flex: 1; background: #f7fafc; border-radius: 4px; padding: 10px 14px;">
+      <div style="font-size: 8.5pt; color: #718096; text-transform: uppercase;">Degradation</div>
+      <div style="font-size: 14pt; font-weight: 700; color: #1a365d;"><%= degradationRate %>%</div>
+      <div style="font-size: 8pt; color: #a0aec0;">per year</div>
+    </div>
+  </div>
+
+  <p class="text-muted" style="margin-top: 8px;">
+    Production estimates from NREL PVWatts v8 using TMY3 weather data for Washington, DC
+    (Station: Reagan National Airport). Estimates assume <%= data.losses || '14.08' %>% total system losses
+    including soiling, shading, wiring, and inverter efficiency losses.
+  </p>
+</div>

@@ -1,0 +1,142 @@
+<div class="section">
+  <h2>Terms &amp; Disclaimers</h2>
+
+  <div class="disclaimer-heading">Production Estimates</div>
+  <div class="disclaimer-text">
+    Energy production estimates presented in this proposal are based on NREL PVWatts v8 simulation
+    models using Typical Meteorological Year (TMY3) weather data. Actual production may vary by
+    &plusmn;10% due to weather variability, local shading conditions, soiling, snow cover, equipment
+    performance, and other site-specific factors. Production estimates do not constitute a
+    performance guarantee.
+  </div>
+
+  <div class="disclaimer-heading">Financial Projections</div>
+  <div class="disclaimer-text">
+    The financial projections and savings estimates contained herein are based on current utility rates,
+    assumed escalation rates, and prevailing incentive programs at the time of this proposal. These
+    projections are provided for illustrative purposes only and do not constitute a guarantee of
+    financial performance. Actual results will vary based on real energy production, utility rate
+    changes, tax circumstances, and other factors. This proposal does not constitute tax, legal, or
+    financial advice. Clients are encouraged to consult with qualified tax and financial advisors
+    regarding the applicability of tax credits and depreciation benefits to their specific situation.
+  </div>
+
+  <div class="disclaimer-heading">Equipment Warranties</div>
+  <div class="disclaimer-text">
+    Equipment warranties referenced in this proposal are manufacturer warranties and are provided
+    directly by the respective equipment manufacturers. The installer provides a separate workmanship
+    warranty covering installation labor and materials. Warranty terms are subject to the
+    manufacturers' specific terms and conditions, which will be provided upon contract execution.
+  </div>
+
+  <div class="disclaimer-heading">Utility Rate Assumptions</div>
+  <div class="disclaimer-text">
+    Current electricity rates are based on the applicable utility tariff at the time of this proposal.
+    Future utility rates are projected using historical rate escalation trends and may differ
+    significantly from actual future rates. Net metering policies, demand charges, and rate structures
+    are subject to change by the utility commission or legislative action.
+  </div>
+
+  <div class="disclaimer-heading">Federal Investment Tax Credit (ITC)</div>
+  <div class="disclaimer-text">
+    The Federal Solar Investment Tax Credit (ITC) is currently set at <%= data.itcRate || '30' %>% for
+    commercial solar installations under the Inflation Reduction Act. Eligibility and credit amounts
+    are subject to IRS regulations and may be affected by changes in federal tax law. The system owner
+    must have sufficient tax liability to utilize the credit. Consult a tax professional for specific
+    tax guidance.
+  </div>
+
+  <div class="disclaimer-heading">DC Solar Renewable Energy Credits (SRECs)</div>
+  <div class="disclaimer-text">
+    SREC revenue projections, if included, are based on current DC SREC market prices and expected
+    market conditions. SREC prices fluctuate based on market supply, demand, and regulatory changes
+    under the DC Renewable Portfolio Standard. Future SREC values are not guaranteed and may be
+    higher or lower than projected.
+  </div>
+
+  <div class="disclaimer-heading">Proposal Validity</div>
+  <div class="disclaimer-text">
+    This proposal is valid for <strong>30 days</strong> from the date of issuance
+    (<%= data.proposalDate || new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) %>).
+    After this period, pricing, equipment availability, and incentive programs may be subject to
+    change. A signed contract and deposit are required to lock in the pricing presented.
+  </div>
+
+  <!-- Contact Information -->
+  <div style="
+    margin-top: 24px;
+    padding: 16px 20px;
+    background: #f7fafc;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+  ">
+    <h3 style="margin-bottom: 8px;">Questions? Contact Us</h3>
+    <div style="font-size: 10pt; line-height: 1.8;">
+      <strong><%= data.companyName || 'Solar Solutions Provider' %></strong><br>
+      <% if (data.companyAddress) { %><%= data.companyAddress %><br><% } %>
+      <% if (data.companyPhone) { %>Phone: <%= data.companyPhone %><br><% } %>
+      <% if (data.companyEmail) { %>Email: <%= data.companyEmail %><br><% } %>
+      <% if (data.companyWebsite) { %>Web: <%= data.companyWebsite %><br><% } %>
+      <% if (data.salesRep) { %>Your Representative: <%= data.salesRep %><br><% } %>
+    </div>
+  </div>
+
+  <!-- Signature Lines -->
+  <div style="margin-top: 36px;">
+    <h3>Authorization to Proceed</h3>
+    <p style="font-size: 10pt; margin-bottom: 24px;">
+      By signing below, the client acknowledges receipt and review of this solar energy proposal
+      and authorizes the installer to proceed with detailed engineering and permitting.
+    </p>
+
+    <div class="two-col">
+      <div>
+        <div class="signature-line">
+          <div>Client Signature</div>
+        </div>
+        <div style="margin-top: 16px;">
+          <div class="signature-line">
+            <div>Printed Name &amp; Title</div>
+          </div>
+        </div>
+        <div style="margin-top: 16px;">
+          <div class="signature-line">
+            <div>Date</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="signature-line">
+          <div>Installer Signature</div>
+        </div>
+        <div style="margin-top: 16px;">
+          <div class="signature-line">
+            <div>Printed Name &amp; Title</div>
+          </div>
+        </div>
+        <div style="margin-top: 16px;">
+          <div class="signature-line">
+            <div>Date</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fine Print -->
+  <div style="
+    margin-top: 30px;
+    padding-top: 12px;
+    border-top: 1px solid #e2e8f0;
+    font-size: 7.5pt;
+    color: #a0aec0;
+    line-height: 1.6;
+  ">
+    This document is proprietary and confidential. It is intended solely for the use of the named
+    recipient(s) and may not be reproduced, distributed, or disclosed to third parties without the
+    prior written consent of <%= data.companyName || 'the installer' %>. All information contained
+    herein is believed to be accurate at the time of preparation but is subject to verification
+    during final engineering. &copy; <%= new Date().getFullYear() %> <%= data.companyName || 'Solar Solutions Provider' %>.
+    All rights reserved. Proposal ID: <%= data.proposalId || 'DRAFT' %>.
+  </div>
+</div>
