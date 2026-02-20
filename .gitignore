@@ -4,3 +4,12 @@ node_modules/
 screenshots/
 temp/
 threejs-skills/
+
+# Editor/tool config
+.claude/
+.cursor/
+.windsurf/
+.agent/
+.agents/
+.mcp.json
+nul

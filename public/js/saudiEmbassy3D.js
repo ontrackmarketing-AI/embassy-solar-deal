@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     // --- Initialize Three.js scene ---
     loadingText.textContent = 'Building 3D scene\u2026';
     const sceneManager = new SceneManager();
-    const panelStats = sceneManager.init(canvas, data.geometry);
+    const panelStats = await sceneManager.init(canvas, data.geometry);
 
     // Expose for Puppeteer PDF capture
     window.sceneManager = sceneManager;

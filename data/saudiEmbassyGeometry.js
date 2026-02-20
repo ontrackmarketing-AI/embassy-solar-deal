@@ -1,164 +1,129 @@
 /**
- * Saudi Embassy Building Geometry Data
- * Derived from Roofr satellite scan measurements
- * Address: 601 New Hampshire Ave NW, Washington, DC 20037
- *
- * Total roof: 20,436 sqft | Flat: 17,600 sqft (86%) | Pitched: 2,837 sqft
- * L-shaped main building (19,503 sqft, 125 facets) + Auxiliary (934 sqft)
- * Two Islamic domes (central architectural features)
- * Parapet walls: 1,178 linear ft
+ * Saudi Embassy Building Geometry Data (Roofr-calibrated)
+ * Address: 3522 International Court NW, Washington, DC 20008
+ * 15 sections derived from Roofr measurement report + Gemini aerial reference
+ * Cross-shaped main building with central dome, corner sections, stepped NE/SE
  */
-
-// All dimensions in feet, origin at building's southwest corner
-// Y-axis = up (height), X = east, Z = south
-
 const saudiEmbassyGeometry = {
-  name: 'Royal Embassy of Saudi Arabia',
-  address: '601 New Hampshire Ave NW, Washington, DC 20037',
-  latitude: 38.9076,
-  longitude: -77.0502,
+  name: 'Embassy of the United Arab Emirates',
+  address: '3522 International Court NW, Washington, DC 20008',
+  latitude: 38.9450,
+  longitude: -77.0694,
 
-  // Building footprint: L-shape composed of two rectangular wings
-  wings: [
-    {
-      id: 'south-wing',
-      label: 'South Wing (Main)',
-      // South wing runs east-west along New Hampshire Ave
-      x: 0,
-      z: 0,
-      width: 180,    // east-west extent (ft)
-      depth: 85,     // north-south extent (ft)
-      height: 45,    // roof height (ft) ~3 stories
-      roofArea: 11206, // sqft (largest usable flat section)
-      color: 0xd4b896  // sandstone
-    },
-    {
-      id: 'north-wing',
-      label: 'North Wing',
-      // North wing extends northward from the west side
-      x: 0,
-      z: 85,
-      width: 110,    // east-west
-      depth: 95,     // north-south
-      height: 45,
-      roofArea: 8297,
-      color: 0xd4b896
-    }
+  sections: [
+    // ── Main Building Wings (h = 45 ft) ─────────────────────────────────
+    { id: 'west-wing',     label: 'West Wing',           x: 0,   z: 26,  width: 30,  depth: 35,  height: 45, type: 'cross' },
+    { id: 'north-arm-w',   label: 'North Arm West',      x: 30,  z: 61,  width: 36,  depth: 26,  height: 45, type: 'cross' },
+    { id: 'north-arm-e',   label: 'North Arm East',      x: 66,  z: 61,  width: 36,  depth: 26,  height: 45, type: 'cross' },
+    { id: 'central-core',  label: 'Central Core (Dome)', x: 30,  z: 26,  width: 72,  depth: 35,  height: 45, type: 'cross' },
+    { id: 'south-arm-w',   label: 'South Arm West',      x: 30,  z: 0,   width: 36,  depth: 26,  height: 45, type: 'cross' },
+    { id: 'south-arm-e',   label: 'South Arm East',      x: 66,  z: 0,   width: 36,  depth: 26,  height: 45, type: 'cross' },
+    { id: 'east-block',    label: 'East Connector',      x: 102, z: 26,  width: 21,  depth: 35,  height: 45, type: 'cross' },
+    { id: 'east-platform', label: 'East Dome Platform',  x: 123, z: 33,  width: 23,  depth: 20,  height: 45, type: 'cross' },
+
+    // ── Stepped Sections (intermediate height) ──────────────────────────
+    { id: 'ne-step', label: 'NE Step', x: 102, z: 75, width: 12, depth: 12, height: 40, type: 'step' },
+    { id: 'se-step', label: 'SE Step', x: 102, z: 0,  width: 16, depth: 12, height: 38, type: 'step' },
+
+    // ── Corner Sections (lower roof, h = 35 ft) ────────────────────────
+    { id: 'nw-corner', label: 'NW Corner', x: 0,   z: 87,  width: 14, depth: 19, height: 35, type: 'corner' },
+    { id: 'sw-corner', label: 'SW Corner', x: 0,   z: -19, width: 14, depth: 19, height: 35, type: 'corner' },
+    { id: 'ne-corner', label: 'NE Corner', x: 102, z: 87,  width: 12, depth: 15, height: 35, type: 'corner' },
+    { id: 'se-corner', label: 'SE Corner', x: 102, z: -12, width: 16, depth: 12, height: 35, type: 'corner' }
   ],
 
-  // Two Islamic domes - central architectural features
+  partitions: [
+    // NW Corner (35) ↔ West Wing (45)
+    [0, 87, 14, 87, 35, 45],
+    [14, 87, 14, 106, 35, 45],
+    // SW Corner (35) ↔ West Wing (45)
+    [0, 0, 14, 0, 35, 45],
+    [14, -19, 14, 0, 35, 45],
+    // NE Corner (35) ↔ NE Step (40)
+    [102, 87, 114, 87, 35, 40],
+    // NE Step (40) ↔ North Arm East (45)
+    [102, 75, 102, 87, 40, 45],
+    // SE Corner (35) ↔ SE Step (38)
+    [102, 0, 118, 0, 35, 38],
+    // SE Step (38) ↔ South Arm East (45)
+    [102, 0, 102, 12, 38, 45]
+  ],
+
   domes: [
     {
-      id: 'dome-main',
-      label: 'Main Dome',
-      x: 90,          // centered on south wing
-      z: 42,
-      radius: 18,     // dome radius (ft)
-      height: 22,     // dome rises above roof level
-      drumHeight: 6,  // cylindrical drum base
-      drumRadius: 19,
-      finialHeight: 4,
-      color: 0xe8dcc8, // lighter sandstone/marble
-      exclusionRadius: 24 // radius + 6ft safety buffer
+      id: 'dome-main', label: 'Main Dome',
+      x: 66, z: 43,
+      radius: 24, height: 28, drumHeight: 6, drumRadius: 25,
+      finialHeight: 5, color: 0xe8dcc8, exclusionRadius: 30
     },
     {
-      id: 'dome-secondary',
-      label: 'Secondary Dome',
-      x: 55,
-      z: 130,         // north wing
-      radius: 12,
-      height: 16,
-      drumHeight: 4,
-      drumRadius: 13,
-      finialHeight: 3,
-      color: 0xe8dcc8,
-      exclusionRadius: 18
+      id: 'dome-secondary', label: 'Secondary Dome',
+      x: 135, z: 43,
+      radius: 10, height: 13, drumHeight: 4, drumRadius: 11,
+      finialHeight: 3, color: 0xe8dcc8, exclusionRadius: 15
     }
   ],
 
-  // Parapet walls along building perimeter (1,178 linear ft total)
-  parapet: {
-    height: 3.5,    // ft above roof
-    thickness: 1.2, // ft
-    color: 0xc4a882,
-    // Segments defined as [startX, startZ, endX, endZ]
-    segments: [
-      // South wing perimeter
-      [0, 0, 180, 0],       // south edge
-      [180, 0, 180, 85],    // east edge (south wing)
-      [110, 85, 180, 85],   // partial north edge (south wing east portion)
-      [0, 0, 0, 180],       // west edge (full building)
-      // North wing perimeter
-      [0, 180, 110, 180],   // north edge
-      [110, 85, 110, 180],  // east edge (north wing)
-      // Inner L-junction parapet
-      [110, 85, 110, 85]    // junction point (decorative)
-    ]
-  },
+  parapet: { height: 3.5, thickness: 1.2, color: 0xc4a882 },
 
-  // Auxiliary building (separate structure)
+  rooftopEquipment: [
+    // North arm equipment
+    { id: 'hvac-n1',  x: 52,  z: 76,  width: 16, depth: 8,  height: 5, type: 'hvac' },
+    { id: 'hvac-n2',  x: 80,  z: 74,  width: 10, depth: 8,  height: 4, type: 'hvac' },
+    // NW corner
+    { id: 'pent-nw',  x: 2,   z: 90,  width: 10, depth: 8,  height: 8, type: 'penthouse' },
+    { id: 'box-nw',   x: 2,   z: 100, width: 10, depth: 4,  height: 4, type: 'equipment' },
+    // NE area
+    { id: 'box-ne',   x: 104, z: 90,  width: 8,  depth: 8,  height: 4, type: 'equipment' },
+    // East block
+    { id: 'box-e',    x: 106, z: 40,  width: 6,  depth: 6,  height: 4, type: 'equipment' },
+    // South arm equipment
+    { id: 'hvac-s',   x: 52,  z: 4,   width: 14, depth: 8,  height: 5, type: 'hvac' },
+    { id: 'hvac-se',  x: 80,  z: 4,   width: 10, depth: 8,  height: 4, type: 'hvac' },
+    // SE corner
+    { id: 'box-se',   x: 104, z: -8,  width: 10, depth: 4,  height: 4, type: 'equipment' },
+    // SW corner
+    { id: 'pent-sw',  x: 2,   z: -14, width: 10, depth: 8,  height: 7, type: 'penthouse' },
+    { id: 'box-sw',   x: 2,   z: -4,  width: 10, depth: 4,  height: 4, type: 'equipment' },
+    // West wing mid-section
+    { id: 'box-w',    x: 4,   z: 40,  width: 8,  depth: 8,  height: 4, type: 'equipment' }
+  ],
+
   auxiliary: {
-    id: 'auxiliary',
-    label: 'Guard House / Auxiliary',
-    x: 195,         // east of main building
-    z: 30,
-    width: 34,
-    depth: 28,
-    height: 14,      // single story
-    roofArea: 934,
-    color: 0xd4b896
+    id: 'auxiliary', label: 'Guard House / Auxiliary',
+    x: 140, z: -30, width: 40, depth: 24, height: 14,
+    roofArea: 934, color: 0xd4b896
   },
 
-  // Context elements from satellite imagery
   context: {
     trees: [
-      { x: -15, z: 40, canopyRadius: 12, trunkHeight: 20, canopyHeight: 15 },
-      { x: -15, z: 100, canopyRadius: 10, trunkHeight: 18, canopyHeight: 12 },
-      { x: -15, z: 155, canopyRadius: 11, trunkHeight: 20, canopyHeight: 14 },
-      { x: 200, z: -15, canopyRadius: 14, trunkHeight: 22, canopyHeight: 16 },
-      { x: 230, z: -15, canopyRadius: 12, trunkHeight: 20, canopyHeight: 14 },
-      { x: 140, z: 195, canopyRadius: 10, trunkHeight: 18, canopyHeight: 12 },
-      { x: 170, z: 195, canopyRadius: 13, trunkHeight: 20, canopyHeight: 15 }
+      { x: -15, z: 20,  canopyRadius: 12, trunkHeight: 20, canopyHeight: 15 },
+      { x: -15, z: 55,  canopyRadius: 10, trunkHeight: 18, canopyHeight: 12 },
+      { x: -15, z: 90,  canopyRadius: 11, trunkHeight: 20, canopyHeight: 14 },
+      { x: 170, z: -20, canopyRadius: 14, trunkHeight: 22, canopyHeight: 16 },
+      { x: 200, z: -20, canopyRadius: 12, trunkHeight: 20, canopyHeight: 14 },
+      { x: 50,  z: 120, canopyRadius: 10, trunkHeight: 18, canopyHeight: 12 },
+      { x: 80,  z: 120, canopyRadius: 13, trunkHeight: 20, canopyHeight: 15 }
     ],
-    parking: {
-      x: 190,
-      z: 70,
-      width: 60,
-      depth: 110,
-      color: 0x4a4a4a // asphalt
-    },
-    driveway: {
-      // Circular driveway approach from New Hampshire Ave
-      x: 90,
-      z: -20,
-      width: 40,
-      depth: 20,
-      color: 0x5a5a5a
-    },
+    parking: { x: 170, z: 30, width: 50, depth: 60, color: 0x4a4a4a },
+    driveway: { x: 50, z: -25, width: 40, depth: 25, color: 0x5a5a5a },
     sidewalks: [
-      { x: -8, z: -8, width: 8, depth: 200, color: 0xcccccc },
-      { x: -8, z: -8, width: 250, depth: 8, color: 0xcccccc }
+      { x: -8, z: -20, width: 8, depth: 130, color: 0xcccccc },
+      { x: -8, z: -20, width: 200, depth: 8, color: 0xcccccc }
     ]
   },
 
-  // Roof metadata
   roof: {
-    totalArea: 20436,
-    flatArea: 17600,
-    pitchedArea: 2837,
-    flatFraction: 0.86,
+    totalArea: 17640,
+    flatArea: 16040,
+    pitchedArea: 1600,
+    flatFraction: 0.92,
     facets: 126,
     material: 'TPO',
-    color: 0xe8e8e0 // light gray TPO
+    color: 0xe8e8e0
   },
 
-  // Ground plane
-  ground: {
-    size: 400,       // square ground plane in ft
-    offsetX: -50,    // shift so building isn't at edge
-    offsetZ: -50,
-    color: 0x4a7c3f  // grass green
-  }
+  ground: { size: 400, offsetX: -60, offsetZ: -80, color: 0x4a7c3f }
 };
 
 module.exports = { saudiEmbassyGeometry };

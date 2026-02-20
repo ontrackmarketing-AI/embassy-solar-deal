@@ -1,5 +1,5 @@
 /**
- * SceneManager - Main orchestrator for the 3D Saudi Embassy solar visualization
+ * SceneManager - Main orchestrator for the 3D UAE Embassy solar visualization
  * Creates and coordinates scene, camera, renderer, controls, and all sub-modules
  */
 
@@ -34,7 +34,7 @@ export class SceneManager {
    * @param {Object} geometryData - Building geometry descriptor
    * @returns {Object} panelStats - { panelCount, capacityKw, coverageArea, annualProductionKwh }
    */
-  init(container, geometryData) {
+  async init(container, geometryData) {
     this.container = container;
     const w = window.innerWidth;
     const h = window.innerHeight;
@@ -69,10 +69,10 @@ export class SceneManager {
     this.controls.minDistance = 30;
     this.controls.maxDistance = 600;
     this.controls.maxPolarAngle = Math.PI / 2 - 0.05; // prevent going below ground
-    this.controls.target.set(80, 10, 90);
+    this.controls.target.set(73, 10, 44);
 
     // Materials
-    const materials = createMaterials();
+    const materials = await createMaterials();
 
     // Building
     const buildingGroup = createBuilding(geometryData, materials);

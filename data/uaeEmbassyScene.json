@@ -1,0 +1,1544 @@
+{
+  "objects": [
+    {
+      "id": "sect-west-wing",
+      "type": "box",
+      "position": [
+        15,
+        22.5,
+        43.5
+      ],
+      "dimensions": {
+        "width": 30,
+        "height": 45,
+        "depth": 35
+      },
+      "material": "sandstone"
+    },
+    {
+      "id": "roof-west-wing",
+      "type": "plane",
+      "position": [
+        15,
+        45.1,
+        43.5
+      ],
+      "rotation": [
+        -1.5708,
+        0,
+        0
+      ],
+      "dimensions": {
+        "width": 30,
+        "depth": 35
+      },
+      "material": "tpoRoof"
+    },
+    {
+      "id": "sect-north-arm-w",
+      "type": "box",
+      "position": [
+        48,
+        22.5,
+        74
+      ],
+      "dimensions": {
+        "width": 36,
+        "height": 45,
+        "depth": 26
+      },
+      "material": "sandstone"
+    },
+    {
+      "id": "roof-north-arm-w",
+      "type": "plane",
+      "position": [
+        48,
+        45.1,
+        74
+      ],
+      "rotation": [
+        -1.5708,
+        0,
+        0
+      ],
+      "dimensions": {
+        "width": 36,
+        "depth": 26
+      },
+      "material": "tpoRoof"
+    },
+    {
+      "id": "sect-north-arm-e",
+      "type": "box",
+      "position": [
+        84,
+        22.5,
+        74
+      ],
+      "dimensions": {
+        "width": 36,
+        "height": 45,
+        "depth": 26
+      },
+      "material": "sandstone"
+    },
+    {
+      "id": "roof-north-arm-e",
+      "type": "plane",
+      "position": [
+        84,
+        45.1,
+        74
+      ],
+      "rotation": [
+        -1.5708,
+        0,
+        0
+      ],
+      "dimensions": {
+        "width": 36,
+        "depth": 26
+      },
+      "material": "tpoRoof"
+    },
+    {
+      "id": "sect-central-core",
+      "type": "box",
+      "position": [
+        66,
+        22.5,
+        43.5
+      ],
+      "dimensions": {
+        "width": 72,
+        "height": 45,
+        "depth": 35
+      },
+      "material": "sandstone"
+    },
+    {
+      "id": "roof-central-core",
+      "type": "plane",
+      "position": [
+        66,
+        45.1,
+        43.5
+      ],
+      "rotation": [
+        -1.5708,
+        0,
+        0
+      ],
+      "dimensions": {
+        "width": 72,
+        "depth": 35
+      },
+      "material": "tpoRoof"
+    },
+    {
+      "id": "sect-south-arm-w",
+      "type": "box",
+      "position": [
+        48,
+        22.5,
+        13
+      ],
+      "dimensions": {
+        "width": 36,
+        "height": 45,
+        "depth": 26
+      },
+      "material": "sandstone"
+    },
+    {
+      "id": "roof-south-arm-w",
+      "type": "plane",
+      "position": [
+        48,
+        45.1,
+        13
+      ],
+      "rotation": [
+        -1.5708,
+        0,
+        0
+      ],
+      "dimensions": {
+        "width": 36,
+        "depth": 26
+      },
+      "material": "tpoRoof"
+    },
+    {
+      "id": "sect-south-arm-e",
+      "type": "box",
+      "position": [
+        84,
+        22.5,
+        13
+      ],
+      "dimensions": {
+        "width": 36,
+        "height": 45,
+        "depth": 26
+      },
+      "material": "sandstone"
+    },
+    {
+      "id": "roof-south-arm-e",
+      "type": "plane",
+      "position": [
+        84,
+        45.1,
+        13
+      ],
+      "rotation": [
+        -1.5708,
+        0,
+        0
+      ],
+      "dimensions": {
+        "width": 36,
+        "depth": 26
+      },
+      "material": "tpoRoof"
+    },
+    {
+      "id": "sect-east-block",
+      "type": "box",
+      "position": [
+        112.5,
+        22.5,
+        43.5
+      ],
+      "dimensions": {
+        "width": 21,
+        "height": 45,
+        "depth": 35
+      },
+      "material": "sandstone"
+    },
+    {
+      "id": "roof-east-block",
+      "type": "plane",
+      "position": [
+        112.5,
+        45.1,
+        43.5
+      ],
+      "rotation": [
+        -1.5708,
+        0,
+        0
+      ],
+      "dimensions": {
+        "width": 21,
+        "depth": 35
+      },
+      "material": "tpoRoof"
+    },
+    {
+      "id": "sect-east-platform",
+      "type": "box",
+      "position": [
+        134.5,
+        22.5,
+        43
+      ],
+      "dimensions": {
+        "width": 23,
+        "height": 45,
+        "depth": 20
+      },
+      "material": "sandstone"
+    },
+    {
+      "id": "roof-east-platform",
+      "type": "plane",
+      "position": [
+        134.5,
+        45.1,
+        43
+      ],
+      "rotation": [
+        -1.5708,
+        0,
+        0
+      ],
+      "dimensions": {
+        "width": 23,
+        "depth": 20
+      },
+      "material": "tpoRoof"
+    },
+    {
+      "id": "sect-ne-step",
+      "type": "box",
+      "position": [
+        108,
+        20,
+        81
+      ],
+      "dimensions": {
+        "width": 12,
+        "height": 40,
+        "depth": 12
+      },
+      "material": "sandstone"
+    },
+    {
+      "id": "roof-ne-step",
+      "type": "plane",
+      "position": [
+        108,
+        40.1,
+        81
+      ],
+      "rotation": [
+        -1.5708,
+        0,
+        0
+      ],
+      "dimensions": {
+        "width": 12,
+        "depth": 12
+      },
+      "material": "tpoRoof"
+    },
+    {
+      "id": "sect-se-step",
+      "type": "box",
+      "position": [
+        110,
+        19,
+        6
+      ],
+      "dimensions": {
+        "width": 16,
+        "height": 38,
+        "depth": 12
+      },
+      "material": "sandstone"
+    },
+    {
+      "id": "roof-se-step",
+      "type": "plane",
+      "position": [
+        110,
+        38.1,
+        6
+      ],
+      "rotation": [
+        -1.5708,
+        0,
+        0
+      ],
+      "dimensions": {
+        "width": 16,
+        "depth": 12
+      },
+      "material": "tpoRoof"
+    },
+    {
+      "id": "sect-nw-corner",
+      "type": "box",
+      "position": [
+        7,
+        17.5,
+        96.5
+      ],
+      "dimensions": {
+        "width": 14,
+        "height": 35,
+        "depth": 19
+      },
+      "material": "sandstone"
+    },
+    {
+      "id": "roof-nw-corner",
+      "type": "plane",
+      "position": [
+        7,
+        35.1,
+        96.5
+      ],
+      "rotation": [
+        -1.5708,
+        0,
+        0
+      ],
+      "dimensions": {
+        "width": 14,
+        "depth": 19
+      },
+      "material": "tpoRoof"
+    },
+    {
+      "id": "sect-sw-corner",
+      "type": "box",
+      "position": [
+        7,
+        17.5,
+        -9.5
+      ],
+      "dimensions": {
+        "width": 14,
+        "height": 35,
+        "depth": 19
+      },
+      "material": "sandstone"
+    },
+    {
+      "id": "roof-sw-corner",
+      "type": "plane",
+      "position": [
+        7,
+        35.1,
+        -9.5
+      ],
+      "rotation": [
+        -1.5708,
+        0,
+        0
+      ],
+      "dimensions": {
+        "width": 14,
+        "depth": 19
+      },
+      "material": "tpoRoof"
+    },
+    {
+      "id": "sect-ne-corner",
+      "type": "box",
+      "position": [
+        108,
+        17.5,
+        94.5
+      ],
+      "dimensions": {
+        "width": 12,
+        "height": 35,
+        "depth": 15
+      },
+      "material": "sandstone"
+    },
+    {
+      "id": "roof-ne-corner",
+      "type": "plane",
+      "position": [
+        108,
+        35.1,
+        94.5
+      ],
+      "rotation": [
+        -1.5708,
+        0,
+        0
+      ],
+      "dimensions": {
+        "width": 12,
+        "depth": 15
+      },
+      "material": "tpoRoof"
+    },
+    {
+      "id": "sect-se-corner",
+      "type": "box",
+      "position": [
+        110,
+        17.5,
+        -6
+      ],
+      "dimensions": {
+        "width": 16,
+        "height": 35,
+        "depth": 12
+      },
+      "material": "sandstone"
+    },
+    {
+      "id": "roof-se-corner",
+      "type": "plane",
+      "position": [
+        110,
+        35.1,
+        -6
+      ],
+      "rotation": [
+        -1.5708,
+        0,
+        0
+      ],
+      "dimensions": {
+        "width": 16,
+        "depth": 12
+      },
+      "material": "tpoRoof"
+    },
+    {
+      "id": "dome-main-drum",
+      "type": "cylinder",
+      "position": [
+        66,
+        48,
+        43
+      ],
+      "dimensions": {
+        "radiusTop": 25,
+        "radiusBottom": 25,
+        "height": 6
+      },
+      "material": "domeMarble"
+    },
+    {
+      "id": "dome-main-sphere",
+      "type": "sphere",
+      "position": [
+        66,
+        51,
+        43
+      ],
+      "dimensions": {
+        "radius": 24,
+        "thetaStart": 0,
+        "thetaLength": 1.5708
+      },
+      "material": "domeMarble"
+    },
+    {
+      "id": "dome-main-finial",
+      "type": "cone",
+      "position": [
+        66,
+        78.5,
+        43
+      ],
+      "dimensions": {
+        "radius": 1.5,
+        "height": 5
+      },
+      "material": "goldFinial"
+    },
+    {
+      "id": "dome-sec-drum",
+      "type": "cylinder",
+      "position": [
+        135,
+        47,
+        43
+      ],
+      "dimensions": {
+        "radiusTop": 11,
+        "radiusBottom": 11,
+        "height": 4
+      },
+      "material": "domeMarble"
+    },
+    {
+      "id": "dome-sec-sphere",
+      "type": "sphere",
+      "position": [
+        135,
+        49,
+        43
+      ],
+      "dimensions": {
+        "radius": 10,
+        "thetaStart": 0,
+        "thetaLength": 1.5708
+      },
+      "material": "domeMarble"
+    },
+    {
+      "id": "dome-sec-finial",
+      "type": "cone",
+      "position": [
+        135,
+        62.5,
+        43
+      ],
+      "dimensions": {
+        "radius": 1,
+        "height": 3
+      },
+      "material": "goldFinial"
+    },
+    {
+      "id": "part-nw-n",
+      "type": "box",
+      "position": [
+        7,
+        41.75,
+        87
+      ],
+      "dimensions": {
+        "width": 14,
+        "height": 13.5,
+        "depth": 1.2
+      },
+      "material": "parapet"
+    },
+    {
+      "id": "part-nw-e",
+      "type": "box",
+      "position": [
+        14,
+        41.75,
+        96.5
+      ],
+      "dimensions": {
+        "width": 0.9,
+        "height": 13.5,
+        "depth": 19
+      },
+      "material": "parapet"
+    },
+    {
+      "id": "part-sw-n",
+      "type": "box",
+      "position": [
+        7,
+        41.75,
+        0
+      ],
+      "dimensions": {
+        "width": 14,
+        "height": 13.5,
+        "depth": 1.2
+      },
+      "material": "parapet"
+    },
+    {
+      "id": "part-sw-e",
+      "type": "box",
+      "position": [
+        14,
+        41.75,
+        -9.5
+      ],
+      "dimensions": {
+        "width": 0.9,
+        "height": 13.5,
+        "depth": 19
+      },
+      "material": "parapet"
+    },
+    {
+      "id": "part-ne-n",
+      "type": "box",
+      "position": [
+        108,
+        39.25,
+        87
+      ],
+      "dimensions": {
+        "width": 12,
+        "height": 8.5,
+        "depth": 1.2
+      },
+      "material": "parapet"
+    },
+    {
+      "id": "part-ne-step",
+      "type": "box",
+      "position": [
+        102,
+        43.25,
+        81
+      ],
+      "dimensions": {
+        "width": 0.9,
+        "height": 8.5,
+        "depth": 12
+      },
+      "material": "parapet"
+    },
+    {
+      "id": "part-se-s",
+      "type": "box",
+      "position": [
+        110,
+        38.25,
+        0
+      ],
+      "dimensions": {
+        "width": 16,
+        "height": 6.5,
+        "depth": 1.2
+      },
+      "material": "parapet"
+    },
+    {
+      "id": "part-se-step",
+      "type": "box",
+      "position": [
+        102,
+        43.25,
+        6
+      ],
+      "dimensions": {
+        "width": 0.9,
+        "height": 10.5,
+        "depth": 12
+      },
+      "material": "parapet"
+    },
+    {
+      "id": "equip-hvac-n1",
+      "type": "box",
+      "position": [
+        60,
+        47.5,
+        80
+      ],
+      "dimensions": {
+        "width": 16,
+        "height": 5,
+        "depth": 8
+      },
+      "material": "hvacUnit"
+    },
+    {
+      "id": "equip-hvac-n2",
+      "type": "box",
+      "position": [
+        85,
+        47,
+        78
+      ],
+      "dimensions": {
+        "width": 10,
+        "height": 4,
+        "depth": 8
+      },
+      "material": "hvacUnit"
+    },
+    {
+      "id": "equip-pent-nw",
+      "type": "box",
+      "position": [
+        7,
+        39,
+        94
+      ],
+      "dimensions": {
+        "width": 10,
+        "height": 8,
+        "depth": 8
+      },
+      "material": "mechanicalBox"
+    },
+    {
+      "id": "equip-box-nw",
+      "type": "box",
+      "position": [
+        7,
+        37,
+        102
+      ],
+      "dimensions": {
+        "width": 10,
+        "height": 4,
+        "depth": 4
+      },
+      "material": "mechanicalBox"
+    },
+    {
+      "id": "equip-box-ne",
+      "type": "box",
+      "position": [
+        108,
+        37,
+        94
+      ],
+      "dimensions": {
+        "width": 8,
+        "height": 4,
+        "depth": 8
+      },
+      "material": "mechanicalBox"
+    },
+    {
+      "id": "equip-box-e",
+      "type": "box",
+      "position": [
+        109,
+        47,
+        43
+      ],
+      "dimensions": {
+        "width": 6,
+        "height": 4,
+        "depth": 6
+      },
+      "material": "mechanicalBox"
+    },
+    {
+      "id": "equip-hvac-s",
+      "type": "box",
+      "position": [
+        59,
+        47.5,
+        8
+      ],
+      "dimensions": {
+        "width": 14,
+        "height": 5,
+        "depth": 8
+      },
+      "material": "hvacUnit"
+    },
+    {
+      "id": "equip-hvac-se",
+      "type": "box",
+      "position": [
+        85,
+        47,
+        8
+      ],
+      "dimensions": {
+        "width": 10,
+        "height": 4,
+        "depth": 8
+      },
+      "material": "hvacUnit"
+    },
+    {
+      "id": "equip-box-se",
+      "type": "box",
+      "position": [
+        109,
+        37,
+        -6
+      ],
+      "dimensions": {
+        "width": 10,
+        "height": 4,
+        "depth": 4
+      },
+      "material": "mechanicalBox"
+    },
+    {
+      "id": "equip-pent-sw",
+      "type": "box",
+      "position": [
+        7,
+        38.5,
+        -10
+      ],
+      "dimensions": {
+        "width": 10,
+        "height": 7,
+        "depth": 8
+      },
+      "material": "mechanicalBox"
+    },
+    {
+      "id": "equip-box-sw",
+      "type": "box",
+      "position": [
+        7,
+        37,
+        -2
+      ],
+      "dimensions": {
+        "width": 10,
+        "height": 4,
+        "depth": 4
+      },
+      "material": "mechanicalBox"
+    },
+    {
+      "id": "equip-box-w",
+      "type": "box",
+      "position": [
+        8,
+        47,
+        44
+      ],
+      "dimensions": {
+        "width": 8,
+        "height": 4,
+        "depth": 8
+      },
+      "material": "mechanicalBox"
+    },
+    {
+      "id": "aux-body",
+      "type": "box",
+      "position": [
+        160,
+        7,
+        -18
+      ],
+      "dimensions": {
+        "width": 40,
+        "height": 14,
+        "depth": 24
+      },
+      "material": "auxiliaryWall"
+    },
+    {
+      "id": "aux-roof",
+      "type": "plane",
+      "position": [
+        160,
+        14.1,
+        -18
+      ],
+      "rotation": [
+        -1.5708,
+        0,
+        0
+      ],
+      "dimensions": {
+        "width": 40,
+        "depth": 24
+      },
+      "material": "tpoRoof"
+    },
+    {
+      "id": "ground",
+      "type": "plane",
+      "position": [
+        140,
+        -0.1,
+        120
+      ],
+      "rotation": [
+        -1.5708,
+        0,
+        0
+      ],
+      "dimensions": {
+        "width": 400,
+        "depth": 400
+      },
+      "material": "grass"
+    },
+    {
+      "id": "tree-1-trunk",
+      "type": "cylinder",
+      "position": [
+        -15,
+        10,
+        20
+      ],
+      "dimensions": {
+        "radiusTop": 1.2,
+        "radiusBottom": 1.8,
+        "height": 20,
+        "segments": 8
+      },
+      "material": "bark"
+    },
+    {
+      "id": "tree-1-canopy",
+      "type": "sphere",
+      "position": [
+        -15,
+        26,
+        20
+      ],
+      "dimensions": {
+        "radius": 12
+      },
+      "material": "foliage"
+    },
+    {
+      "id": "tree-2-trunk",
+      "type": "cylinder",
+      "position": [
+        -15,
+        9,
+        55
+      ],
+      "dimensions": {
+        "radiusTop": 1.2,
+        "radiusBottom": 1.8,
+        "height": 18,
+        "segments": 8
+      },
+      "material": "bark"
+    },
+    {
+      "id": "tree-2-canopy",
+      "type": "sphere",
+      "position": [
+        -15,
+        22.8,
+        55
+      ],
+      "dimensions": {
+        "radius": 10
+      },
+      "material": "foliage"
+    },
+    {
+      "id": "tree-3-trunk",
+      "type": "cylinder",
+      "position": [
+        -15,
+        10,
+        90
+      ],
+      "dimensions": {
+        "radiusTop": 1.2,
+        "radiusBottom": 1.8,
+        "height": 20,
+        "segments": 8
+      },
+      "material": "bark"
+    },
+    {
+      "id": "tree-3-canopy",
+      "type": "sphere",
+      "position": [
+        -15,
+        25.6,
+        90
+      ],
+      "dimensions": {
+        "radius": 11
+      },
+      "material": "foliage"
+    },
+    {
+      "id": "tree-4-trunk",
+      "type": "cylinder",
+      "position": [
+        170,
+        11,
+        -20
+      ],
+      "dimensions": {
+        "radiusTop": 1.2,
+        "radiusBottom": 1.8,
+        "height": 22,
+        "segments": 8
+      },
+      "material": "bark"
+    },
+    {
+      "id": "tree-4-canopy",
+      "type": "sphere",
+      "position": [
+        170,
+        28.4,
+        -20
+      ],
+      "dimensions": {
+        "radius": 14
+      },
+      "material": "foliage"
+    },
+    {
+      "id": "tree-5-trunk",
+      "type": "cylinder",
+      "position": [
+        200,
+        10,
+        -20
+      ],
+      "dimensions": {
+        "radiusTop": 1.2,
+        "radiusBottom": 1.8,
+        "height": 20,
+        "segments": 8
+      },
+      "material": "bark"
+    },
+    {
+      "id": "tree-5-canopy",
+      "type": "sphere",
+      "position": [
+        200,
+        25.6,
+        -20
+      ],
+      "dimensions": {
+        "radius": 12
+      },
+      "material": "foliage"
+    },
+    {
+      "id": "tree-6-trunk",
+      "type": "cylinder",
+      "position": [
+        50,
+        9,
+        120
+      ],
+      "dimensions": {
+        "radiusTop": 1.2,
+        "radiusBottom": 1.8,
+        "height": 18,
+        "segments": 8
+      },
+      "material": "bark"
+    },
+    {
+      "id": "tree-6-canopy",
+      "type": "sphere",
+      "position": [
+        50,
+        22.8,
+        120
+      ],
+      "dimensions": {
+        "radius": 10
+      },
+      "material": "foliage"
+    },
+    {
+      "id": "tree-7-trunk",
+      "type": "cylinder",
+      "position": [
+        80,
+        10,
+        120
+      ],
+      "dimensions": {
+        "radiusTop": 1.2,
+        "radiusBottom": 1.8,
+        "height": 20,
+        "segments": 8
+      },
+      "material": "bark"
+    },
+    {
+      "id": "tree-7-canopy",
+      "type": "sphere",
+      "position": [
+        80,
+        26,
+        120
+      ],
+      "dimensions": {
+        "radius": 13
+      },
+      "material": "foliage"
+    },
+    {
+      "id": "parking",
+      "type": "plane",
+      "position": [
+        195,
+        0.05,
+        60
+      ],
+      "rotation": [
+        -1.5708,
+        0,
+        0
+      ],
+      "dimensions": {
+        "width": 50,
+        "depth": 60
+      },
+      "material": "asphalt"
+    },
+    {
+      "id": "driveway",
+      "type": "plane",
+      "position": [
+        70,
+        0.06,
+        -12.5
+      ],
+      "rotation": [
+        -1.5708,
+        0,
+        0
+      ],
+      "dimensions": {
+        "width": 40,
+        "depth": 25
+      },
+      "material": "asphalt"
+    },
+    {
+      "id": "sidewalk-w",
+      "type": "plane",
+      "position": [
+        -4,
+        0.07,
+        45
+      ],
+      "rotation": [
+        -1.5708,
+        0,
+        0
+      ],
+      "dimensions": {
+        "width": 8,
+        "depth": 130
+      },
+      "material": "concrete"
+    },
+    {
+      "id": "sidewalk-s",
+      "type": "plane",
+      "position": [
+        92,
+        0.07,
+        -16
+      ],
+      "rotation": [
+        -1.5708,
+        0,
+        0
+      ],
+      "dimensions": {
+        "width": 200,
+        "depth": 8
+      },
+      "material": "concrete"
+    },
+    {
+      "id": "road",
+      "type": "plane",
+      "position": [
+        100,
+        0.04,
+        -55
+      ],
+      "rotation": [
+        -1.5708,
+        0,
+        0
+      ],
+      "dimensions": {
+        "width": 320,
+        "depth": 30
+      },
+      "material": "roadAsphalt"
+    },
+    {
+      "id": "curb-north",
+      "type": "box",
+      "position": [
+        100,
+        0.3,
+        -40
+      ],
+      "dimensions": {
+        "width": 320,
+        "height": 0.6,
+        "depth": 0.8
+      },
+      "material": "curb"
+    },
+    {
+      "id": "curb-south",
+      "type": "box",
+      "position": [
+        100,
+        0.3,
+        -70
+      ],
+      "dimensions": {
+        "width": 320,
+        "height": 0.6,
+        "depth": 0.8
+      },
+      "material": "curb"
+    },
+    {
+      "id": "neighbor-w",
+      "type": "box",
+      "position": [
+        -50,
+        17.5,
+        50
+      ],
+      "dimensions": {
+        "width": 60,
+        "height": 35,
+        "depth": 80
+      },
+      "material": "neighborBuilding"
+    },
+    {
+      "id": "neighbor-nw",
+      "type": "box",
+      "position": [
+        -25,
+        15,
+        170
+      ],
+      "dimensions": {
+        "width": 50,
+        "height": 30,
+        "depth": 60
+      },
+      "material": "neighborBuilding"
+    },
+    {
+      "id": "neighbor-e",
+      "type": "box",
+      "position": [
+        267.5,
+        20,
+        45
+      ],
+      "dimensions": {
+        "width": 55,
+        "height": 40,
+        "depth": 70
+      },
+      "material": "neighborBuilding"
+    },
+    {
+      "id": "fence-w",
+      "type": "box",
+      "position": [
+        -20,
+        4,
+        37.5
+      ],
+      "dimensions": {
+        "width": 0.3,
+        "height": 8,
+        "depth": 165
+      },
+      "material": "iron"
+    },
+    {
+      "id": "fence-n",
+      "type": "box",
+      "position": [
+        90,
+        4,
+        120
+      ],
+      "dimensions": {
+        "width": 220,
+        "height": 8,
+        "depth": 0.3
+      },
+      "material": "iron"
+    },
+    {
+      "id": "fence-e",
+      "type": "box",
+      "position": [
+        200,
+        4,
+        37.5
+      ],
+      "dimensions": {
+        "width": 0.3,
+        "height": 8,
+        "depth": 165
+      },
+      "material": "iron"
+    },
+    {
+      "id": "fence-s-left",
+      "type": "box",
+      "position": [
+        17.5,
+        4,
+        -45
+      ],
+      "dimensions": {
+        "width": 75,
+        "height": 8,
+        "depth": 0.3
+      },
+      "material": "iron"
+    },
+    {
+      "id": "fence-s-right",
+      "type": "box",
+      "position": [
+        142.5,
+        4,
+        -45
+      ],
+      "dimensions": {
+        "width": 115,
+        "height": 8,
+        "depth": 0.3
+      },
+      "material": "iron"
+    },
+    {
+      "id": "gate-pillar-l",
+      "type": "box",
+      "position": [
+        55,
+        5,
+        -45
+      ],
+      "dimensions": {
+        "width": 3,
+        "height": 10,
+        "depth": 3
+      },
+      "material": "column"
+    },
+    {
+      "id": "gate-pillar-r",
+      "type": "box",
+      "position": [
+        85,
+        5,
+        -45
+      ],
+      "dimensions": {
+        "width": 3,
+        "height": 10,
+        "depth": 3
+      },
+      "material": "column"
+    },
+    {
+      "id": "flagpole",
+      "type": "cylinder",
+      "position": [
+        70,
+        17.5,
+        -30
+      ],
+      "dimensions": {
+        "radiusTop": 0.2,
+        "radiusBottom": 0.35,
+        "height": 35,
+        "segments": 10
+      },
+      "material": "concrete"
+    },
+    {
+      "id": "flagpole-ball",
+      "type": "sphere",
+      "position": [
+        70,
+        35.6,
+        -30
+      ],
+      "dimensions": {
+        "radius": 0.8
+      },
+      "material": "concrete"
+    },
+    {
+      "id": "bollard-1",
+      "type": "cylinder",
+      "position": [
+        58,
+        1.5,
+        -48
+      ],
+      "dimensions": {
+        "radiusTop": 0.5,
+        "radiusBottom": 0.5,
+        "height": 3,
+        "segments": 12
+      },
+      "material": "bollardMaterial"
+    },
+    {
+      "id": "bollard-2",
+      "type": "cylinder",
+      "position": [
+        64,
+        1.5,
+        -48
+      ],
+      "dimensions": {
+        "radiusTop": 0.5,
+        "radiusBottom": 0.5,
+        "height": 3,
+        "segments": 12
+      },
+      "material": "bollardMaterial"
+    },
+    {
+      "id": "bollard-3",
+      "type": "cylinder",
+      "position": [
+        70,
+        1.5,
+        -48
+      ],
+      "dimensions": {
+        "radiusTop": 0.5,
+        "radiusBottom": 0.5,
+        "height": 3,
+        "segments": 12
+      },
+      "material": "bollardMaterial"
+    },
+    {
+      "id": "bollard-4",
+      "type": "cylinder",
+      "position": [
+        76,
+        1.5,
+        -48
+      ],
+      "dimensions": {
+        "radiusTop": 0.5,
+        "radiusBottom": 0.5,
+        "height": 3,
+        "segments": 12
+      },
+      "material": "bollardMaterial"
+    },
+    {
+      "id": "bollard-5",
+      "type": "cylinder",
+      "position": [
+        82,
+        1.5,
+        -48
+      ],
+      "dimensions": {
+        "radiusTop": 0.5,
+        "radiusBottom": 0.5,
+        "height": 3,
+        "segments": 12
+      },
+      "material": "bollardMaterial"
+    }
+  ],
+  "camera": {
+    "position": [
+      73,
+      300,
+      44
+    ],
+    "target": [
+      73,
+      0,
+      44
+    ],
+    "fov": 50
+  },
+  "lights": [
+    {
+      "type": "directional",
+      "color": "#ffffff",
+      "intensity": 1.2,
+      "position": [
+        130,
+        200,
+        -50
+      ]
+    },
+    {
+      "type": "ambient",
+      "color": "#404050",
+      "intensity": 0.4
+    },
+    {
+      "type": "hemisphere",
+      "skyColor": "#87ceeb",
+      "groundColor": "#4a7c3f",
+      "intensity": 0.5
+    }
+  ]
+}

@@ -15,8 +15,14 @@
     "ejs": "^3.1.9",
     "express": "^4.18.2",
     "puppeteer": "^21.6.0",
+    "sharp": "^0.34.5",
     "uuid": "^9.0.0"
   },
-  "keywords": ["solar", "proposal", "embassy", "pvwatts"],
+  "keywords": [
+    "solar",
+    "proposal",
+    "embassy",
+    "pvwatts"
+  ],
   "license": "PRIVATE"
 }

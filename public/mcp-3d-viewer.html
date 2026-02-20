@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UAE Embassy 3D - MCP Viewer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      overflow: hidden;
+      background: #000;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    canvas { display: block; width: 100vw; height: 100vh; }
+
+    /* ── UI Overlays ─────────────────────────────────────────────── */
+
+    .ui-overlay {
+      position: fixed;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .ui-panel {
+      background: rgba(15, 15, 20, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 12px 16px;
+      color: #e0e0e0;
+      pointer-events: auto;
+    }
+
+    /* Top-left: Title + connection status */
+    .top-left {
+      top: 16px;
+      left: 16px;
+    }
+
+    .title-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .title-bar h1 {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      color: #fff;
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ef4444;
+      flex-shrink: 0;
+      transition: background 0.3s;
+    }
+
+    .status-dot.connected {
+      background: #22c55e;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.5);
+    }
+
+    .status-text {
+      font-size: 11px;
+      color: #888;
+      margin-top: 4px;
+    }
+
+    /* Top-right: Camera presets */
+    .top-right {
+      top: 16px;
+      right: 16px;
+    }
+
+    .preset-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      max-width: 340px;
+      justify-content: flex-end;
+    }
+
+    .preset-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+      padding: 6px 14px;
+      color: #ccc;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .preset-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .preset-btn.active {
+      background: rgba(59, 130, 246, 0.3);
+      border-color: rgba(59, 130, 246, 0.5);
+      color: #93bbfc;
+    }
+
+    /* Bottom-left: Object count */
+    .bottom-left {
+      bottom: 16px;
+      left: 16px;
+    }
+
+    .obj-count {
+      font-size: 12px;
+      color: #999;
+    }
+
+    .obj-count span {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* Bottom-right: Action buttons */
+    .bottom-right {
+      bottom: 16px;
+      right: 16px;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .action-btn {
+      background: rgba(59, 130, 246, 0.2);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      border-radius: 8px;
+      padding: 8px 16px;
+      color: #93bbfc;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .action-btn:hover {
+      background: rgba(59, 130, 246, 0.35);
+      color: #fff;
+    }
+
+    .action-btn.secondary {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.12);
+      color: #aaa;
+    }
+
+    .action-btn.secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ddd;
+    }
+
+    /* Hidden file input */
+    #fileInput { display: none; }
+  </style>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.162.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.162.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <canvas id="viewport"></canvas>
+
+  <!-- Top-left: Title + Connection Status -->
+  <div class="ui-overlay top-left">
+    <div class="ui-panel">
+      <div class="title-bar">
+        <div class="status-dot" id="statusDot"></div>
+        <h1>UAE Embassy 3D - MCP Viewer</h1>
+      </div>
+      <div class="status-text" id="statusText">Disconnected</div>
+    </div>
+  </div>
+
+  <!-- Top-right: Camera Presets -->
+  <div class="ui-overlay top-right">
+    <div class="ui-panel">
+      <div class="preset-grid" id="presetGrid"></div>
+    </div>
+  </div>
+
+  <!-- Bottom-left: Object Count -->
+  <div class="ui-overlay bottom-left">
+    <div class="ui-panel">
+      <div class="obj-count">Objects: <span id="objCount">0</span></div>
+    </div>
+  </div>
+
+  <!-- Bottom-right: Action Buttons -->
+  <div class="ui-overlay bottom-right">
+    <div class="ui-panel">
+      <div class="action-buttons">
+        <button class="action-btn secondary" id="btnLoadFile">Load from File</button>
+        <button class="action-btn" id="btnLoadScene">Load Scene</button>
+      </div>
+    </div>
+  </div>
+
+  <input type="file" id="fileInput" accept=".json">
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    // ────────────────────────────────────────────────────────────────
+    // Materials dictionary
+    // ────────────────────────────────────────────────────────────────
+
+    const MATERIAL_DEFS = {
+      sandstone:        { color: 0xd4b896, roughness: 0.85, metalness: 0.05 },
+      tpoRoof:          { color: 0xe8e8e0, roughness: 0.7,  metalness: 0.02, side: 'double' },
+      glass:            { color: 0x88bbdd, roughness: 0.1,  metalness: 0.1,  transparent: true, opacity: 0.4 },
+      domeMarble:       { color: 0xe8dcc8, roughness: 0.35, metalness: 0.08 },
+      goldFinial:       { color: 0xffd700, roughness: 0.2,  metalness: 0.9 },
+      parapet:          { color: 0xc4a882, roughness: 0.8,  metalness: 0.05 },
+      concrete:         { color: 0xcccccc, roughness: 0.9,  metalness: 0.0 },
+      asphalt:          { color: 0x4a4a4a, roughness: 0.95, metalness: 0.0 },
+      grass:            { color: 0x4a7c3f, roughness: 0.95, metalness: 0.0 },
+      bark:             { color: 0x5c3a1e, roughness: 0.95, metalness: 0.0 },
+      foliage:          { color: 0x2d6b30, roughness: 0.9,  metalness: 0.0 },
+      iron:             { color: 0x2a2a2a, roughness: 0.4,  metalness: 0.7 },
+      hvacUnit:         { color: 0xaaaaaa, roughness: 0.5,  metalness: 0.4 },
+      mechanicalBox:    { color: 0x777777, roughness: 0.7,  metalness: 0.2 },
+      auxiliaryWall:    { color: 0xd4b896, roughness: 0.85, metalness: 0.05 },
+      neighborBuilding: { color: 0xc8b8a0, roughness: 0.85, metalness: 0.05 },
+      roadAsphalt:      { color: 0x3a3a3a, roughness: 0.95, metalness: 0.0 },
+      curb:             { color: 0xbbbbbb, roughness: 0.9,  metalness: 0.0 },
+      column:           { color: 0xe0d5c0, roughness: 0.6,  metalness: 0.05 },
+      bollardMaterial:  { color: 0x555555, roughness: 0.5,  metalness: 0.3 },
+      hedgeGreen:       { color: 0x2d5a27, roughness: 0.95, metalness: 0.0 },
+      flagFabric:       { color: 0x00732f, roughness: 0.9,  metalness: 0.0, side: 'double' },
+      roadMarkings:     { color: 0xeeeeee, roughness: 0.8,  metalness: 0.0 },
+      soil:             { color: 0x8b4513, roughness: 0.95, metalness: 0.0 },
+      flower:           { color: 0xc44040, roughness: 0.9,  metalness: 0.0 },
+      lampGlow:         { color: 0xfff5e0, roughness: 0.4,  metalness: 0.3, emissive: 0xfff5e0, emissiveIntensity: 0.3 },
+      solarPanel:       { color: 0x1a2744, roughness: 0.2,  metalness: 0.35 },
+      panelFrame:       { color: 0x3a3a3a, roughness: 0.4,  metalness: 0.7 },
+      domeRibbed:       { color: 0xd8cbb8, roughness: 0.45, metalness: 0.08 },
+      portico:          { color: 0xd8c8a8, roughness: 0.6,  metalness: 0.05 },
+      windowFrame:      { color: 0x3a3a3a, roughness: 0.3,  metalness: 0.6 },
+      door:             { color: 0x5c3a1e, roughness: 0.7,  metalness: 0.1 },
+      streetLampMetal:  { color: 0x333333, roughness: 0.3,  metalness: 0.6 },
+      flagpoleMetal:    { color: 0xcccccc, roughness: 0.2,  metalness: 0.8 }
+    };
+
+    const materialCache = new Map();
+
+    function getMaterial(materialName, hexColor, opacity) {
+      // Build a cache key from the combination of inputs
+      const key = `${materialName || ''}_${hexColor || ''}_${opacity || ''}`;
+      if (materialCache.has(key)) return materialCache.get(key);
+
+      let opts = {};
+
+      if (materialName && MATERIAL_DEFS[materialName]) {
+        const def = MATERIAL_DEFS[materialName];
+        opts.color = new THREE.Color(def.color);
+        opts.roughness = def.roughness;
+        opts.metalness = def.metalness;
+        if (def.transparent) { opts.transparent = true; opts.opacity = def.opacity; }
+        if (def.side === 'double') opts.side = THREE.DoubleSide;
+        if (def.emissive !== undefined) opts.emissive = new THREE.Color(def.emissive);
+        if (def.emissiveIntensity !== undefined) opts.emissiveIntensity = def.emissiveIntensity;
+      } else if (hexColor) {
+        // Direct hex color
+        const c = typeof hexColor === 'string' ? hexColor : '#' + hexColor.toString(16).padStart(6, '0');
+        opts.color = new THREE.Color(c);
+        opts.roughness = 0.7;
+        opts.metalness = 0.1;
+      } else {
+        opts.color = new THREE.Color(0x888888);
+        opts.roughness = 0.7;
+        opts.metalness = 0.1;
+      }
+
+      if (opacity !== undefined && opacity < 1) {
+        opts.transparent = true;
+        opts.opacity = opacity;
+      }
+
+      const mat = new THREE.MeshStandardMaterial(opts);
+      materialCache.set(key, mat);
+      return mat;
+    }
+
+    // ────────────────────────────────────────────────────────────────
+    // Scene setup
+    // ────────────────────────────────────────────────────────────────
+
+    const canvas = document.getElementById('viewport');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.1;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x87ceeb);
+
+    const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 1, 2000);
+    camera.position.set(73, 280, -10);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.08;
+    controls.minDistance = 10;
+    controls.maxDistance = 800;
+    controls.maxPolarAngle = Math.PI / 2 - 0.02;
+    controls.target.set(73, 0, 44);
+    controls.update();
+
+    // ────────────────────────────────────────────────────────────────
+    // Lighting
+    // ────────────────────────────────────────────────────────────────
+
+    const sunLight = new THREE.DirectionalLight(0xffffff, 1.2);
+    sunLight.position.set(100, 200, -50);
+    sunLight.castShadow = true;
+    sunLight.shadow.mapSize.width = 2048;
+    sunLight.shadow.mapSize.height = 2048;
+    sunLight.shadow.camera.left = -200;
+    sunLight.shadow.camera.right = 200;
+    sunLight.shadow.camera.top = 200;
+    sunLight.shadow.camera.bottom = -200;
+    sunLight.shadow.camera.near = 1;
+    sunLight.shadow.camera.far = 600;
+    sunLight.shadow.bias = -0.001;
+    scene.add(sunLight);
+
+    const ambientLight = new THREE.AmbientLight(0x404050, 0.4);
+    scene.add(ambientLight);
+
+    const hemiLight = new THREE.HemisphereLight(0x87ceeb, 0x4a7c3f, 0.5);
+    scene.add(hemiLight);
+
+    // ────────────────────────────────────────────────────────────────
+    // Sky dome
+    // ────────────────────────────────────────────────────────────────
+
+    function createSky() {
+      const skyGeo = new THREE.SphereGeometry(800, 32, 16);
+      const skyMat = new THREE.MeshBasicMaterial({ color: 0x87ceeb, side: THREE.BackSide });
+
+      const colors = [];
+      const positions = skyGeo.attributes.position;
+      for (let i = 0; i < positions.count; i++) {
+        const y = positions.getY(i);
+        const normalized = (y / 800 + 1) / 2;
+        const r = 0.53 + (1 - normalized) * 0.35;
+        const g = 0.81 + (1 - normalized) * 0.15;
+        const b = 0.92 + (1 - normalized) * 0.05;
+        colors.push(r, g, b);
+      }
+      skyGeo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+      skyMat.vertexColors = true;
+
+      const skyMesh = new THREE.Mesh(skyGeo, skyMat);
+      skyMesh.name = 'sky';
+      return skyMesh;
+    }
+
+    scene.add(createSky());
+
+    // ────────────────────────────────────────────────────────────────
+    // Scene group and object tracking
+    // ────────────────────────────────────────────────────────────────
+
+    const sceneGroup = new THREE.Group();
+    sceneGroup.name = 'sceneRoot';
+    scene.add(sceneGroup);
+
+    const objectMap = new Map();
+    const rotatingObjects = new Map(); // id -> { speed }
+
+    // ────────────────────────────────────────────────────────────────
+    // Object creation
+    // ────────────────────────────────────────────────────────────────
+
+    function createObject(objDef) {
+      const { id, type, position, dimensions, rotation, scale, color, material, opacity, children } = objDef;
+
+      let mesh;
+      const dim = dimensions || {};
+
+      switch (type) {
+        case 'box': {
+          const geo = new THREE.BoxGeometry(dim.width || 1, dim.height || 1, dim.depth || 1);
+          mesh = new THREE.Mesh(geo, getMaterial(material, color, opacity));
+          break;
+        }
+        case 'sphere': {
+          const geo = new THREE.SphereGeometry(
+            dim.radius || 1,
+            dim.segments || 32,
+            dim.rings || 16,
+            dim.phiStart || 0,
+            dim.phiLength !== undefined ? dim.phiLength : Math.PI * 2,
+            dim.thetaStart || 0,
+            dim.thetaLength !== undefined ? dim.thetaLength : Math.PI
+          );
+          mesh = new THREE.Mesh(geo, getMaterial(material, color, opacity));
+          break;
+        }
+        case 'cylinder': {
+          const geo = new THREE.CylinderGeometry(
+            dim.radiusTop !== undefined ? dim.radiusTop : (dim.radius || 1),
+            dim.radiusBottom !== undefined ? dim.radiusBottom : (dim.radius || 1),
+            dim.height || 1,
+            dim.segments || 32
+          );
+          mesh = new THREE.Mesh(geo, getMaterial(material, color, opacity));
+          break;
+        }
+        case 'cone': {
+          const geo = new THREE.ConeGeometry(dim.radius || 1, dim.height || 1, dim.segments || 8);
+          mesh = new THREE.Mesh(geo, getMaterial(material, color, opacity));
+          break;
+        }
+        case 'plane': {
+          const geo = new THREE.PlaneGeometry(dim.width || 1, dim.depth || dim.height || 1);
+          mesh = new THREE.Mesh(geo, getMaterial(material, color, opacity));
+          break;
+        }
+        case 'torus': {
+          const geo = new THREE.TorusGeometry(
+            dim.radius || 1,
+            dim.tube || 0.4,
+            dim.radialSegments || 8,
+            dim.tubularSegments || 16
+          );
+          mesh = new THREE.Mesh(geo, getMaterial(material, color, opacity));
+          break;
+        }
+        case 'group': {
+          mesh = new THREE.Group();
+          if (children && Array.isArray(children)) {
+            children.forEach(child => {
+              const childMesh = createObject(child);
+              if (childMesh) mesh.add(childMesh);
+            });
+          }
+          break;
+        }
+        default:
+          console.warn('Unknown object type:', type);
+          return null;
+      }
+
+      if (!mesh) return null;
+
+      mesh.name = id || '';
+      if (position) {
+        if (Array.isArray(position)) {
+          mesh.position.set(position[0], position[1], position[2]);
+        } else if (position.x !== undefined) {
+          mesh.position.set(position.x, position.y, position.z);
+        }
+      }
+      if (rotation) {
+        if (Array.isArray(rotation)) {
+          mesh.rotation.set(rotation[0], rotation[1], rotation[2]);
+        } else if (rotation.x !== undefined) {
+          mesh.rotation.set(rotation.x, rotation.y, rotation.z);
+        }
+      }
+      if (scale) {
+        if (Array.isArray(scale)) {
+          mesh.scale.set(scale[0], scale[1], scale[2]);
+        } else if (typeof scale === 'number') {
+          mesh.scale.setScalar(scale);
+        } else if (scale.x !== undefined) {
+          mesh.scale.set(scale.x, scale.y, scale.z);
+        }
+      }
+
+      // Shadow settings
+      if (type !== 'plane' && type !== 'group') {
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+      } else if (type === 'plane') {
+        mesh.receiveShadow = true;
+      }
+
+      return mesh;
+    }
+
+    // ────────────────────────────────────────────────────────────────
+    // Scene management
+    // ────────────────────────────────────────────────────────────────
+
+    function clearScene() {
+      while (sceneGroup.children.length > 0) {
+        const child = sceneGroup.children[0];
+        sceneGroup.remove(child);
+        disposeObject(child);
+      }
+      objectMap.clear();
+      rotatingObjects.clear();
+      updateObjectCount();
+    }
+
+    function disposeObject(obj) {
+      if (obj.geometry) obj.geometry.dispose();
+      if (obj.material) {
+        if (Array.isArray(obj.material)) {
+          obj.material.forEach(m => m.dispose());
+        } else {
+          obj.material.dispose();
+        }
+      }
+      if (obj.children) {
+        obj.children.forEach(c => disposeObject(c));
+      }
+    }
+
+    function countObjects() {
+      let count = 0;
+      sceneGroup.traverse(child => {
+        if (child.isMesh) count++;
+      });
+      return count;
+    }
+
+    function updateObjectCount() {
+      document.getElementById('objCount').textContent = countObjects();
+    }
+
+    // ────────────────────────────────────────────────────────────────
+    // Load scene from data
+    // ────────────────────────────────────────────────────────────────
+
+    function loadSceneData(data) {
+      clearScene();
+
+      const objects = data.objects || data;
+      if (Array.isArray(objects)) {
+        objects.forEach(obj => {
+          const mesh = createObject(obj);
+          if (mesh) {
+            sceneGroup.add(mesh);
+            if (obj.id) objectMap.set(obj.id, mesh);
+          }
+        });
+      }
+
+      if (data.camera) {
+        const cam = data.camera;
+        if (cam.position) {
+          const p = Array.isArray(cam.position) ? cam.position : [cam.position.x, cam.position.y, cam.position.z];
+          camera.position.set(p[0], p[1], p[2]);
+        }
+        if (cam.target) {
+          const t = Array.isArray(cam.target) ? cam.target : [cam.target.x, cam.target.y, cam.target.z];
+          controls.target.set(t[0], t[1], t[2]);
+        }
+        controls.update();
+      }
+
+      if (data.lights) {
+        if (data.lights.sun) {
+          const s = data.lights.sun;
+          if (s.position) sunLight.position.set(s.position[0], s.position[1], s.position[2]);
+          if (s.intensity !== undefined) sunLight.intensity = s.intensity;
+          if (s.color !== undefined) sunLight.color.set(s.color);
+        }
+        if (data.lights.ambient) {
+          const a = data.lights.ambient;
+          if (a.intensity !== undefined) ambientLight.intensity = a.intensity;
+          if (a.color !== undefined) ambientLight.color.set(a.color);
+        }
+        if (data.lights.hemisphere) {
+          const h = data.lights.hemisphere;
+          if (h.intensity !== undefined) hemiLight.intensity = h.intensity;
+        }
+      }
+
+      updateObjectCount();
+      sendSceneState();
+
+      console.log(`Scene loaded: ${countObjects()} meshes from ${objects.length} root objects`);
+    }
+
+    // ────────────────────────────────────────────────────────────────
+    // Scene state reporting
+    // ────────────────────────────────────────────────────────────────
+
+    function sendSceneState() {
+      if (!ws || ws.readyState !== WebSocket.OPEN) return;
+
+      const state = { type: 'sceneState', data: [] };
+      sceneGroup.children.forEach(child => {
+        state.data.push({
+          id: child.name,
+          type: child.geometry ? child.geometry.type : 'Group',
+          position: [
+            Math.round(child.position.x * 100) / 100,
+            Math.round(child.position.y * 100) / 100,
+            Math.round(child.position.z * 100) / 100
+          ]
+        });
+      });
+      ws.send(JSON.stringify(state));
+    }
+
+    // ────────────────────────────────────────────────────────────────
+    // WebSocket connection
+    // ────────────────────────────────────────────────────────────────
+
+    let ws = null;
+    let reconnectTimer = null;
+
+    function connect() {
+      if (ws && (ws.readyState === WebSocket.CONNECTING || ws.readyState === WebSocket.OPEN)) return;
+
+      ws = new WebSocket('ws://localhost:8082');
+
+      ws.onopen = () => {
+        console.log('WebSocket connected');
+        document.getElementById('statusDot').classList.add('connected');
+        document.getElementById('statusText').textContent = 'Connected to MCP server';
+        if (reconnectTimer) {
+          clearInterval(reconnectTimer);
+          reconnectTimer = null;
+        }
+        sendSceneState();
+      };
+
+      ws.onclose = () => {
+        console.log('WebSocket disconnected');
+        document.getElementById('statusDot').classList.remove('connected');
+        document.getElementById('statusText').textContent = 'Disconnected - reconnecting...';
+        if (!reconnectTimer) {
+          reconnectTimer = setInterval(connect, 3000);
+        }
+      };
+
+      ws.onerror = (err) => {
+        console.warn('WebSocket error:', err);
+      };
+
+      ws.onmessage = (event) => {
+        let data;
+        try {
+          data = JSON.parse(event.data);
+        } catch (e) {
+          console.warn('Invalid JSON from WebSocket:', event.data);
+          return;
+        }
+
+        switch (data.action) {
+          case 'loadScene': {
+            loadSceneData(data);
+            break;
+          }
+          case 'clearScene': {
+            clearScene();
+            sendSceneState();
+            break;
+          }
+          case 'addObject': {
+            const obj = data.object || data;
+            const mesh = createObject(obj);
+            if (mesh) {
+              sceneGroup.add(mesh);
+              if (obj.id) objectMap.set(obj.id, mesh);
+              updateObjectCount();
+              sendSceneState();
+            }
+            break;
+          }
+          case 'moveObject': {
+            const target = objectMap.get(data.id);
+            if (target && data.position) {
+              const p = Array.isArray(data.position) ? data.position : [data.position.x, data.position.y, data.position.z];
+              target.position.set(p[0], p[1], p[2]);
+              sendSceneState();
+            }
+            break;
+          }
+          case 'removeObject': {
+            const toRemove = objectMap.get(data.id);
+            if (toRemove) {
+              sceneGroup.remove(toRemove);
+              disposeObject(toRemove);
+              objectMap.delete(data.id);
+              rotatingObjects.delete(data.id);
+              updateObjectCount();
+              sendSceneState();
+            }
+            break;
+          }
+          case 'startRotation': {
+            if (data.id && objectMap.has(data.id)) {
+              rotatingObjects.set(data.id, { speed: data.speed || 0.01 });
+            }
+            break;
+          }
+          case 'stopRotation': {
+            rotatingObjects.delete(data.id);
+            break;
+          }
+          default:
+            console.log('Unknown WS action:', data.action);
+        }
+      };
+    }
+
+    // Start connection
+    connect();
+
+    // ────────────────────────────────────────────────────────────────
+    // Camera presets
+    // ────────────────────────────────────────────────────────────────
+
+    const CAMERA_PRESETS = {
+      aerial:      { label: 'Aerial',       pos: [73, 300, 44],   target: [73, 0, 44] },
+      isometric:   { label: 'Isometric',    pos: [250, 200, -50], target: [73, 10, 44] },
+      streetEast:  { label: 'Street East',  pos: [280, 40, 40],   target: [73, 25, 44] },
+      streetSouth: { label: 'Street South', pos: [73, 35, -130],  target: [73, 20, 30] },
+      domeDetail:  { label: 'Dome Detail',  pos: [110, 80, 20],   target: [66, 55, 43] },
+      roofLevel:   { label: 'Roof Level',   pos: [10, 55, 10],    target: [80, 45, 50] }
+    };
+
+    let activePreset = 'aerial';
+    let cameraAnimating = false;
+
+    function animateCameraTo(preset, duration = 1200) {
+      if (cameraAnimating) return;
+      cameraAnimating = true;
+
+      const startPos = camera.position.clone();
+      const startTarget = controls.target.clone();
+      const endPos = new THREE.Vector3(...preset.pos);
+      const endTarget = new THREE.Vector3(...preset.target);
+      const startTime = performance.now();
+
+      function update() {
+        const elapsed = performance.now() - startTime;
+        const t = Math.min(elapsed / duration, 1);
+        // Ease in-out cubic
+        const ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+        camera.position.lerpVectors(startPos, endPos, ease);
+        controls.target.lerpVectors(startTarget, endTarget, ease);
+        controls.update();
+
+        if (t < 1) {
+          requestAnimationFrame(update);
+        } else {
+          cameraAnimating = false;
+        }
+      }
+      update();
+    }
+
+    // Build preset buttons
+    const presetGrid = document.getElementById('presetGrid');
+    Object.entries(CAMERA_PRESETS).forEach(([key, preset]) => {
+      const btn = document.createElement('button');
+      btn.className = 'preset-btn' + (key === activePreset ? ' active' : '');
+      btn.textContent = preset.label;
+      btn.dataset.preset = key;
+      btn.addEventListener('click', () => {
+        activePreset = key;
+        document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        animateCameraTo(preset);
+      });
+      presetGrid.appendChild(btn);
+    });
+
+    // ────────────────────────────────────────────────────────────────
+    // Action buttons
+    // ────────────────────────────────────────────────────────────────
+
+    // Load Scene button - fetch from server
+    document.getElementById('btnLoadScene').addEventListener('click', async () => {
+      try {
+        const resp = await fetch('/data/uaeEmbassyScene.json');
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const data = await resp.json();
+        loadSceneData(data);
+      } catch (err) {
+        console.error('Failed to load scene from server:', err);
+        alert('Failed to load scene from server. Make sure uaeEmbassyScene.json exists in /data/.');
+      }
+    });
+
+    // Load from File button
+    const fileInput = document.getElementById('fileInput');
+    document.getElementById('btnLoadFile').addEventListener('click', () => {
+      fileInput.click();
+    });
+
+    fileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (evt) => {
+        try {
+          const data = JSON.parse(evt.target.result);
+          loadSceneData(data);
+        } catch (err) {
+          console.error('Invalid JSON file:', err);
+          alert('Invalid JSON file. Please select a valid scene JSON.');
+        }
+      };
+      reader.readAsText(file);
+      // Reset so the same file can be re-selected
+      fileInput.value = '';
+    });
+
+    // ────────────────────────────────────────────────────────────────
+    // Render loop
+    // ────────────────────────────────────────────────────────────────
+
+    function animate() {
+      requestAnimationFrame(animate);
+
+      // Handle rotating objects
+      rotatingObjects.forEach((data, id) => {
+        const obj = objectMap.get(id);
+        if (obj) obj.rotation.y += data.speed;
+      });
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    // ────────────────────────────────────────────────────────────────
+    // Window resize
+    // ────────────────────────────────────────────────────────────────
+
+    window.addEventListener('resize', () => {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    });
+
+  </script>
+</body>
+</html>
